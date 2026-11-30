@@ -21,6 +21,7 @@
 <h1>Lecture 7 : linear maps</h1>
  <h2> Definition and first examples </h2>
   <p>Linear maps (also called morphisms or homomorphisms of vector spaces) are maps between vector spaces that respect addition and scalar multiplication.</p> 
+
 <div class="box definition">
   <p class="title">Definition</p>
   <p>Let \(E,F\) be vector spaces over \(\mathbb K\). A \(\mathbb K\)-linear map between $E$ and $F$ is a map \(f:E\to F\) such that</p>
@@ -85,26 +86,17 @@
    	</div>
 	It is clearly $\mathbb{R}$-linear.
 	</li>
-    <li><em>Polynomial maps.</em> For \(P\in\mathbb R[X]\), the induced map
+    <li><em>Linear maps from \(\mathbb K\) to \(\mathbb K\).</em> For any \(a\in\mathbb K\), the map
       <div class="math">
-     	 \begin{equation*}
-	 	    \begin{split}
-		      \mathbb{R}&\longrightarrow\mathbb{R}\\
-						x&\longmapsto P(x),
-		    \end{split}
-	      \end{equation*} 
-   	  </div>
-      is linear if, and only if, \(P=aX\) for some \(a\in\mathbb R\).
-  <div style="border-left:4px solid #c0392b;background:#fdecea;padding:0.5em 0.8em;margin:0.6em 0;">
-    <strong style="color:#c0392b;">Erratum.</strong>
-     In the lecture I stated that this map is linear if, and only if, \(\deg P=1\). <strong>This was wrong</strong>, for two reasons:
-    <ul>
-      <li>\(P=X+1\) has degree \(1\), but \(x\mapsto x+1\) is not linear, since \(P(0)=1\neq 0\) (see the Lemma above: a linear map sends \(0\) to \(0\));</li>
-      <li>\(P=0\) is not of degree \(1\), but it induces the zero map, which is linear.</li>
-    </ul>
-    <em>Justification of the correct statement.</em> If \(P=aX\), then \(P(\lambda x+\mu y)=\lambda P(x)+\mu P(y)\). Conversely, if \(x\mapsto P(x)\) is linear, then \(P(x)=P(x\cdot 1)=x\,P(1)\) for all \(x\in\mathbb R\), so \(P\) and \(aX\) with \(a=P(1)\) agree on infinitely many points, hence \(P=aX\).
-  </div>
-</li>
+      $$
+        \begin{split}
+        \mathbb K&\longrightarrow\mathbb K\\
+        x&\longmapsto a\cdot x
+        \end{split}
+      $$
+      </div>
+      is linear: indeed \(a(\lambda x+\mu y)=\lambda (ax)+\mu (ay)\). Conversely, <strong>every</strong> linear map \(f:\mathbb K\to\mathbb K\) is of this form, with \(a=f(1)\). Indeed, any \(x\in\mathbb K\) can be written \(x=x\cdot 1\), where \(x\) is seen as a scalar and \(1\) as a vector of the \(\mathbb K\)-vector space \(\mathbb K\). By condition (b) of the definition, $f(x)=f(x\cdot 1)=x\, f(1)=f(1)\cdot x .$
+      Hence a linear map \(\mathbb K\to\mathbb K\) is entirely determined by the single value \(f(1)\). For instance, \(x\mapsto x+1\) (which does not send \(0\) to \(0\)) and \(x\mapsto x^2\) are not linear.</li>
   </ol>
 </div>
 
@@ -112,6 +104,7 @@
   <p class="title">Notation / Definition</p>
   <p>Let $E$ and $F$ be vector spaces over $\mathbb{K}$. Then \(\mathrm{Hom}_{\mathbb K}(E,F)\) (also \(\mathcal L_{\mathbb K}(E,F)\)) denotes the set of \(\mathbb K\)-linear maps \(E\to F\).</p>
   <p>In the case \(E=F\), a linear map \(f:E\to E\) is called an <em>endomorphism</em> of $E$. We write \(\mathrm{End}_{\mathbb K}(E)=\mathrm{Hom}_{\mathbb K}(E,E)\).</p>
+  <p><em>Remark.</em> When the field \(\mathbb K\) is clear from the context, we drop it from the notation and simply write \(\mathrm{Hom}(E,F)\), \(\mathcal L(E,F)\) and \(\mathrm{End}(E)\). We do so in the rest of this lecture.</p>
 </div>
 
 <div class="box illustration">
@@ -123,7 +116,7 @@ On \(\mathbb K[X]\), the derivative \(D:\mathbb K[X]\to\mathbb K[X]\), sending \
 <div class="box lemma">
   <p class="title">Proposition</p>
   <ol class="alpha-paren">
-    <li>If \(E,F\) are \(\mathbb K\)-vector spaces, then \(\mathrm{Hom}_{\mathbb K}(E,F)\) is a \(\mathbb K\)-vector space with
+    <li>If \(E,F\) are \(\mathbb K\)-vector spaces, then \(\mathrm{Hom}(E,F)\) is a \(\mathbb K\)-vector space with
       \((f+g)(u)=f(u)+g(u)\), \((\lambda f)(u)=\lambda f(u)\), \(0(u)=0\).</li>
     <li>Composition of linear maps is linear: if \(f:E\to F\) and \(g:F\to G\) are linear, then \(g\circ f:E\to G\) is linear.</li>
   </ol>
@@ -140,7 +133,7 @@ On \(\mathbb K[X]\), the derivative \(D:\mathbb K[X]\to\mathbb K[X]\), sending \
 
 <div class="box definition">
 <div class="title"> Notation </div>
-<p> For \(f\in \mathrm{End}_{\mathbb K}(E)\), write \(f^{(k)}\) or \(f^k\) for the \(k\)-fold composition; in particular \(f^2=f\circ f\).</p>
+<p> For \(f\in \mathrm{End}(E)\), write \(f^{(k)}\) or \(f^k\) for the \(k\)-fold composition; in particular \(f^2=f\circ f\).</p>
 </div>
 
 <h2> Image, kernel and isomorphisms </h2>
@@ -163,13 +156,14 @@ The structure of linear maps is such that vector subspace structures are preserv
 <div class="title"> Definition (Image and kernel)</div>
 <p> Let $f\colon E\to F$ be a linear map between vector spaces. </p>
 <ul>
-	<li> The <em> image </em> of $f$ is the vector subspace $f(E)$ of $F$, and we denote it by $\mathrm{im}(f)$ or $\mathrm{Im}(f)$. </li>
-	<li> The <em> kernel</em> of $f$ is the vector subspace $f^{-1}(\lbrace 0\rbrace)$ of $E$, and we denote it by $\mathrm{ker}(f)$ or $\mathrm{Ker}(f)$. </li>
+  <li>The <em>kernel</em> of $f$ is $\operatorname{Ker}(f)=f^{-1}(\{0_F\})=\{u\in E\mid f(u)=0_F\}\subseteq E$.</li>
+  <li>The <em>image</em> of $f$ is $\operatorname{Im}(f)=f(E)=\{f(u)\mid u\in E\}\subseteq F$.</li>
 </ul>
+<p> By the proposition, $\operatorname{Ker}(f)$ is a subspace of $E$ and $\operatorname{Im}(f)$ is a subspace of $F$.</p>
 </div>
 
 <div class="week-end">End of Week 7</div>
-<p class="week-end-note">Next week, we will start with following example.</p>
+<p class="week-end-note">Next week, we will start with following examples.</p>
 
 <!-- ============ Illustration: kernel and image of (x,y) -> (x,0), departure and arrival drawn separately ============ -->
 <div class="box illustration">
@@ -318,6 +312,202 @@ The structure of linear maps is such that vector subspace structures are preserv
 <!-- ============ end illustration ============ -->
 
 
+<div class="box illustration">
+  <p class="title">Examples</p>
+  <ol>
+    <li><em>Multiplication by a non-zero scalar.</em> Fix \(a\in\mathbb K\) with \(a\neq 0\), and consider
+      \[
+      m_a:\mathbb K\longrightarrow\mathbb K,\qquad x\longmapsto a\,x .
+      \]
+      If \(ax=0\), then \(x=a^{-1}(ax)=a^{-1}\cdot 0=0\), so \(\operatorname{Ker}(m_a)=\{0\}\).
+      Any \(y\in\mathbb K\) can be written \(y=a\,(a^{-1}y)=m_a(a^{-1}y)\), so \(\operatorname{Im}(m_a)=\mathbb K\).
+      (By contrast, for \(a=0\) we get the zero map, with \(\operatorname{Ker}=\mathbb K\) and \(\operatorname{Im}=\{0\}\).)</li>
+
+    <li><em>Evaluation at \(0\) on \(\mathbb K[X]\)</em>. Consider the evaluation map
+      \[
+      \operatorname{ev}_0:\mathbb K[X]\longrightarrow\mathbb K,\qquad
+      P\longmapsto P(0).
+      \]
+      Then \(\operatorname{Im}(\operatorname{ev}_0)=\mathbb K\) and
+      \(\operatorname{Ker}(\operatorname{ev}_0)=\{P\in\mathbb K[X]\mid P(0)=0\}=X\cdot\mathbb K[X].\)</li>
+
+    <li><em>The derivative on \(\mathbb K[X]\).</em> Consider the endomorphism
+      \[
+      D:\mathbb K[X]\longrightarrow\mathbb K[X],\qquad P\longmapsto P'.
+      \]
+      Write \(P(X)=\sum_{k=0}^{n}a_kX^k\), so that \(P'(X)=\sum_{k=1}^{n}k\,a_kX^{k-1}\).
+      <ul>
+        <li><em>Kernel.</em> \(P'=0\) if and only if \(k\,a_k=0\) for all \(k\geq 1\), i.e. \(a_k=0\) for all \(k\geq1\) (since \(k\neq 0\) in \(\mathbb K\)). Hence
+          \(\operatorname{Ker}(D)=\{\text{constant polynomials}\}=\mathbb K\).</li>
+        <li><em>Image.</em> Given \(Q(X)=\sum_{k=0}^{n}a_kX^k\), the polynomial
+          \(P(X)=\sum_{k=0}^{n}a_k\frac{X^{k+1}}{k+1}\) satisfies \(P'=Q\). Hence \(\operatorname{Im}(D)=\mathbb K[X]\).</li>
+      </ul>
+      Restricting to \(\mathbb K_n[X]\) (polynomials of degree \(\leq n\)), the derivative \(D:\mathbb K_n[X]\to\mathbb K_n[X]\) still has kernel \(\mathbb K\), but its image is now \(\mathbb K_{n-1}[X]\neq \mathbb K_n[X]\): the monomial \(X^n\) is no longer reached.</li>
+
+    <li><em>A map to a product. Define a map</em>
+      \[
+      \Phi:\mathbb K[X]\longrightarrow \mathbb K[X]\times\mathbb K,\qquad
+      P(X)\longmapsto\big(P'(X),\,P(2026)\big).
+      \]
+      This is clearly a linear map, since both the derivative map and the evaluation map are linear. We have \(\operatorname{Ker}\Phi=\{0\}\): if \(P'(X)=0\) then \(P\) is constant, and
+      \(P(2026)=0\) implies this constant is $0$, hence \(P=0\).
+      Moreover \(\operatorname{Im}\Phi=\mathbb K[X]\times\mathbb K\):
+      given \((Q(X),\lambda)\), take
+      \[
+      \widetilde P(X)=\sum_{k=0}^{n} a_k\frac{X^{k+1}}{k+1}
+      \quad\text{if } Q(X)=\sum_{k=0}^{n} a_kX^k,
+      \]
+      and set \(P(X)=\widetilde P(X)+(\lambda-\widetilde P(2026))\).
+      Then \(\Phi(P)=(Q,\lambda)\).</li>
+  </ol>
+</div>
+
+<div class="box definition">
+  <p class="title">Definition</p>
+ <p> Let $f\colon X\to Y$ be a map between two sets. </p>
+ <ul>
+ 	<li> We say that $f$ is <em> surjective</em> if \(f(X)=Y\). That is, for every $y\in Y$, there exists $x\in X$ such that $f(x)=y$</li>
+	<li> We say that $f$ is <em> injective</em> if \(f(x_1)=f(x_2)\Rightarrow x_1=x_2\) Equivalently, \(x_{1}\ne x_{2} \Rightarrow f(x_1)\ne f(x_2)\).
+	<li> We say that $f$ is <em> bijective </em> if $f$ is both surjective and injective. That is, for every $y\in Y$ there exists a unique $x\in X$ such that $f(x)=y$. </li> 
+ </ul>
+</div>
+
+<!-- ============ Illustration: injective / surjective / bijective on finite sets ============ -->
+<div class="box illustration">
+  <p class="title">Examples (maps between finite sets)</p>
+  <p>A map \(f:X\to Y\) is drawn by an arrow from each \(x\in X\) to \(f(x)\in Y\): every point of \(X\) has exactly one outgoing arrow.</p>
+  <figure style="text-align:center;margin:1em 0;">
+<svg viewBox="0 0 800 600" style="width:100%;max-width:760px;" role="img" aria-label="Four diagrams of maps between finite sets: injective not surjective, surjective not injective, bijective, neither.">
+<defs><marker id="ms-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="ms-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+<rect x="8" y="8" width="384" height="284" rx="8" fill="none" stroke="#ddd"/>
+<text x="200.0" y="34" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Injective, not surjective</text>
+<ellipse cx="105.0" cy="140" rx="42" ry="85" fill="#f4f6fa" stroke="#8a97ab" stroke-width="1.5"/>
+<text x="105.0" y="248" font-size="15" font-style="italic" text-anchor="middle" fill="#222">X</text>
+<ellipse cx="295.0" cy="140" rx="42" ry="85" fill="#f4f6fa" stroke="#8a97ab" stroke-width="1.5"/>
+<text x="295.0" y="248" font-size="15" font-style="italic" text-anchor="middle" fill="#222">Y</text>
+<text x="200.0" y="70" font-size="15" font-style="italic" text-anchor="middle" fill="#222">f</text>
+<line x1="113.0" y1="114.0" x2="285.0" y2="88.0" stroke="#555" stroke-width="1.8" marker-end="url(#ms-a)"/>
+<line x1="113.0" y1="166.0" x2="285.0" y2="140.0" stroke="#555" stroke-width="1.8" marker-end="url(#ms-a)"/>
+<circle cx="105.0" cy="114.0" r="5" fill="#222"/><text x="93.0" y="119.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<circle cx="105.0" cy="166.0" r="5" fill="#222"/><text x="93.0" y="171.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<circle cx="295.0" cy="88.0" r="5" fill="#222"/><text x="307.0" y="93.0" font-size="14" font-style="italic" fill="#222">y<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<circle cx="295.0" cy="140.0" r="5" fill="#222"/><text x="307.0" y="145.0" font-size="14" font-style="italic" fill="#222">y<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<circle cx="295.0" cy="192.0" r="6" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="307.0" y="197.0" font-size="14" font-style="italic" fill="#c0392b">y<tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<text x="200.0" y="280" font-size="15" text-anchor="middle" fill="#444">injective ✓   surjective ✗</text>
+<rect x="408" y="8" width="384" height="284" rx="8" fill="none" stroke="#ddd"/>
+<text x="600.0" y="34" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Surjective, not injective</text>
+<ellipse cx="505.0" cy="140" rx="42" ry="85" fill="#f4f6fa" stroke="#8a97ab" stroke-width="1.5"/>
+<text x="505.0" y="248" font-size="15" font-style="italic" text-anchor="middle" fill="#222">X</text>
+<ellipse cx="695.0" cy="140" rx="42" ry="85" fill="#f4f6fa" stroke="#8a97ab" stroke-width="1.5"/>
+<text x="695.0" y="248" font-size="15" font-style="italic" text-anchor="middle" fill="#222">Y</text>
+<text x="600.0" y="70" font-size="15" font-style="italic" text-anchor="middle" fill="#222">f</text>
+<line x1="513.0" y1="88.0" x2="685.0" y2="114.0" stroke="#c0392b" stroke-width="2.4" marker-end="url(#ms-r)"/>
+<line x1="513.0" y1="140.0" x2="685.0" y2="114.0" stroke="#c0392b" stroke-width="2.4" marker-end="url(#ms-r)"/>
+<line x1="513.0" y1="192.0" x2="685.0" y2="166.0" stroke="#555" stroke-width="1.8" marker-end="url(#ms-a)"/>
+<circle cx="505.0" cy="88.0" r="5" fill="#222"/><text x="493.0" y="93.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<circle cx="505.0" cy="140.0" r="5" fill="#222"/><text x="493.0" y="145.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<circle cx="505.0" cy="192.0" r="5" fill="#222"/><text x="493.0" y="197.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<circle cx="695.0" cy="114.0" r="5" fill="#222"/><text x="707.0" y="119.0" font-size="14" font-style="italic" fill="#222">y<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<circle cx="695.0" cy="166.0" r="5" fill="#222"/><text x="707.0" y="171.0" font-size="14" font-style="italic" fill="#222">y<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<text x="600.0" y="280" font-size="15" text-anchor="middle" fill="#444">injective ✗   surjective ✓</text>
+<rect x="8" y="308" width="384" height="284" rx="8" fill="none" stroke="#ddd"/>
+<text x="200.0" y="334" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Bijective</text>
+<ellipse cx="105.0" cy="440" rx="42" ry="85" fill="#f4f6fa" stroke="#8a97ab" stroke-width="1.5"/>
+<text x="105.0" y="548" font-size="15" font-style="italic" text-anchor="middle" fill="#222">X</text>
+<ellipse cx="295.0" cy="440" rx="42" ry="85" fill="#f4f6fa" stroke="#8a97ab" stroke-width="1.5"/>
+<text x="295.0" y="548" font-size="15" font-style="italic" text-anchor="middle" fill="#222">Y</text>
+<text x="200.0" y="370" font-size="15" font-style="italic" text-anchor="middle" fill="#222">f</text>
+<line x1="113.0" y1="388.0" x2="285.0" y2="388.0" stroke="#555" stroke-width="1.8" marker-end="url(#ms-a)"/>
+<line x1="113.0" y1="440.0" x2="285.0" y2="492.0" stroke="#555" stroke-width="1.8" marker-end="url(#ms-a)"/>
+<line x1="113.0" y1="492.0" x2="285.0" y2="440.0" stroke="#555" stroke-width="1.8" marker-end="url(#ms-a)"/>
+<circle cx="105.0" cy="388.0" r="5" fill="#222"/><text x="93.0" y="393.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<circle cx="105.0" cy="440.0" r="5" fill="#222"/><text x="93.0" y="445.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<circle cx="105.0" cy="492.0" r="5" fill="#222"/><text x="93.0" y="497.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<circle cx="295.0" cy="388.0" r="5" fill="#222"/><text x="307.0" y="393.0" font-size="14" font-style="italic" fill="#222">y<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<circle cx="295.0" cy="440.0" r="5" fill="#222"/><text x="307.0" y="445.0" font-size="14" font-style="italic" fill="#222">y<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<circle cx="295.0" cy="492.0" r="5" fill="#222"/><text x="307.0" y="497.0" font-size="14" font-style="italic" fill="#222">y<tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<text x="200.0" y="580" font-size="15" text-anchor="middle" fill="#444">injective ✓   surjective ✓</text>
+<rect x="408" y="308" width="384" height="284" rx="8" fill="none" stroke="#ddd"/>
+<text x="600.0" y="334" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Neither injective nor surjective</text>
+<ellipse cx="505.0" cy="440" rx="42" ry="85" fill="#f4f6fa" stroke="#8a97ab" stroke-width="1.5"/>
+<text x="505.0" y="548" font-size="15" font-style="italic" text-anchor="middle" fill="#222">X</text>
+<ellipse cx="695.0" cy="440" rx="42" ry="85" fill="#f4f6fa" stroke="#8a97ab" stroke-width="1.5"/>
+<text x="695.0" y="548" font-size="15" font-style="italic" text-anchor="middle" fill="#222">Y</text>
+<text x="600.0" y="370" font-size="15" font-style="italic" text-anchor="middle" fill="#222">f</text>
+<line x1="513.0" y1="388.0" x2="685.0" y2="388.0" stroke="#c0392b" stroke-width="2.4" marker-end="url(#ms-r)"/>
+<line x1="513.0" y1="440.0" x2="685.0" y2="388.0" stroke="#c0392b" stroke-width="2.4" marker-end="url(#ms-r)"/>
+<line x1="513.0" y1="492.0" x2="685.0" y2="440.0" stroke="#555" stroke-width="1.8" marker-end="url(#ms-a)"/>
+<circle cx="505.0" cy="388.0" r="5" fill="#222"/><text x="493.0" y="393.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<circle cx="505.0" cy="440.0" r="5" fill="#222"/><text x="493.0" y="445.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<circle cx="505.0" cy="492.0" r="5" fill="#222"/><text x="493.0" y="497.0" font-size="14" font-style="italic" text-anchor="end">x<tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<circle cx="695.0" cy="388.0" r="5" fill="#222"/><text x="707.0" y="393.0" font-size="14" font-style="italic" fill="#222">y<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<circle cx="695.0" cy="440.0" r="5" fill="#222"/><text x="707.0" y="445.0" font-size="14" font-style="italic" fill="#222">y<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<circle cx="695.0" cy="492.0" r="6" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="707.0" y="497.0" font-size="14" font-style="italic" fill="#c0392b">y<tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<text x="600.0" y="580" font-size="15" text-anchor="middle" fill="#444">injective ✗   surjective ✗</text>
+</svg>
+    <figcaption style="font-size:0.9em;color:#555;">
+      In red, what goes wrong: two arrows arriving at the same point (injectivity fails), or a point of \(Y\) receiving no arrow (surjectivity fails).
+    </figcaption>
+  </figure>
+  <p>In other words: \(f\) is injective if every point of \(Y\) receives <em>at most one</em> arrow, surjective if every point of \(Y\) receives <em>at least one</em> arrow, and bijective if every point of \(Y\) receives <em>exactly one</em> arrow. Note that for finite sets, an injective map forces \(|X|\le|Y|\), a surjective one forces \(|X|\ge|Y|\), and a bijective one forces \(|X|=|Y|\).</p>
+</div>
+<!-- ============ end illustration ============ -->
+
+<div class="box lemma">
+  <p class="title">Proposition </p>
+ <p>  Let $f\colon E\to F$ be a linear map. Then:</p>
+  <ol class="alpha-paren">
+   <li>\(f\) is surjective \(\iff\ \operatorname{Im}(f)=F\).</li>
+    <li>\(f\) is injective \(\iff\ \operatorname{Ker}(f)=\{0\}\).</li>
+  </ol>
+  <div class="title"> Proof </div>
+  <p>  (a) is by definition of the image.
+     For (b): if \(f\) injective and \(f(u)=0=f(0)\), then \(u=0\).
+     Conversely, if \(\operatorname{Ker} f=\{0\}\) and \(f(u)=f(v)\), then \(f(u-v)=0\),
+     hence $u-v$ is in the kernel and \(u-v=0\), i.e. \(u=v\).</p>
+</div>
+
+<div class="box definition">
+  <p class="title">Definition (Isomorphism/Automorphism)</p>
+  <ul>
+  <li>An <em>isomorphism</em> is a bijective linear map $f\in\mathcal L(E,F)$. If such a map exists, we say that $E$ and $F$ are <em>isomorphic</em>, and we write $E\simeq F$.</li>
+  <li>An <em>automorphism</em> of $E$ is an isomorphism from $E$ to $E$, i.e. a bijective endomorphism.</li>
+  </ul>
+</div>
+
+<div class="box illustration"> 
+<div class="title"> Examples</div>
+<ol>
+	<li> For $a\in\mathbb{K}$ with $a\neq 0$, the multiplication map $m_a\colon\mathbb{K}\to\mathbb{K}$, $x\mapsto ax$, is injective, since $\operatorname{Ker}(m_a)=\lbrace 0\rbrace$, and surjective, since $\operatorname{Im}(m_a)=\mathbb{K}$. Hence it is an automorphism of $\mathbb{K}$, with inverse $m_{a^{-1}}\colon y\mapsto a^{-1}y$. (For $a=0$, the zero map is neither injective nor surjective.)</li>
+	<li> The projection $p\colon\mathbb{R}^2\to\mathbb{R}^2$, $(x,y)\mapsto(x,0)$, is neither injective nor surjective, since we computed $\operatorname{Ker}(p)=\lbrace(0,y)\mid y\in\mathbb R\rbrace\neq\lbrace 0\rbrace$ and $\operatorname{Im}(p)=\lbrace(x,0)\mid x\in\mathbb R\rbrace\neq\mathbb{R}^2$.</li>
+  <li> The evaluation map $\operatorname{ev}_0\colon\mathbb{K}[X]\to\mathbb{K}$ is surjective, since $\operatorname{Im}(\operatorname{ev}_0)=\mathbb{K}$, but not injective, since $\operatorname{Ker}(\operatorname{ev}_0)=X\cdot\mathbb{K}[X]\neq\lbrace 0\rbrace$ (for instance $\operatorname{ev}_0(X)=0$). Hence it is not an isomorphism.</li>
+  <li> The derivative \(D=d/dX:\mathbb K[X]\to\mathbb K[X]\) is surjective, since $\operatorname{Im}(D)=\mathbb{K}[X]$, but not injective, since its kernel is the space $\mathbb{K}$ of constant polynomials, which is not $\lbrace 0\rbrace$ (for instance $D(1)=0$). Hence it is not an automorphism. Its restriction \(D:\mathbb K_n[X]\to\mathbb K_n[X]\) is neither injective (same kernel $\mathbb{K}$) nor surjective (image $\mathbb{K}_{n-1}[X]$).
+     <br><em>Remark.</em> This is a phenomenon of infinite dimension: we will see that an endomorphism of a finite-dimensional space is injective if and only if it is surjective.</li>
+  <li> The map $\Phi\colon \mathbb{K}[X]\to \mathbb{K}[X]\times\mathbb{K}$ sending $P(X)$ to $(P'(X),P(2026))$ is an isomorphism. Indeed, in the examples above we showed that the kernel is trivial and that $\Phi$ is surjective. </li>
+</ol> 
+</div>
+
+<div class="box lemma">
+  <p class="title">Proposition</p>
+  <p>Let \(f:E\to F\) be an isomorphism of \(\mathbb K\)-vector spaces. Then the inverse map 
+     inverse \(f^{-1}:F\to E\) is \(\mathbb K\)-linear (hence an isomorphism).</p>
+     <div class="title"> Proof </div>
+    <p> For \(v_1,v_2\in F\), let \(u_i=f^{-1}(v_i)\) the unique pre-image of $v_{i}$, so that in particular $f(u_i)=v_{i}$.  Then by linearity of \(f\) we have
+     \(f(u_1+u_2)=v_1+v_2\), and by the bijectivity \(f^{-1}(v_1+v_2)=u_1+u_2=f^{-1}(v_1)+f^{-1}(v_2)\).
+     Similarly, \(f^{-1}(\lambda v)=\lambda f^{-1}(v)\) for \(\lambda\in\mathbb K\).</p>
+</div>
+
+<h2> Basic constructions of linear maps</h2>
+We discuss some basic constructions with linear maps yielding linear maps.
+<div class="box keyq">
+<div class="title"> Some basic constructions</div>
+<ul>
+	<li><em> Restriction.</em> Let $f\colon E\to F$ be a linear map, and $E'\subseteq E$ a vector subspace. Then the restriction of $f$ to $E'$, namely $f|_{E'}\colon E'\to F$ is a linear map. It satisfies $\operatorname{Im}(f|_{E'})=f(E')$ and $\operatorname{Ker}(f|_{E'})=\operatorname{Ker}(f)\cap E'$. </li>
+	<li>	<em> Extension.</em> Let $E$ be a vector space, and $E'$ a vector subspace. Let $f\colon E'\to F$ be a linear map. Then, there exists a linear map $\widetilde{f}\colon E\to F$ such that $\widetilde{f}|_{E'}=f$. Indeed, let us choose a complement $E''$ of $E'$, so that we can decompose $E=E'\oplus E''$. We define $\widetilde{f}\colon E\to F$ by the rule $\widetilde{f}(e)=f(e')$, where $e'$ is given by the decomposition $e=e'+e''$ according to $E=E'\oplus E''$. This is a linear map. The extension $\widetilde{f}$ so-defined satisfies $\operatorname{Im}(\widetilde{f})=\operatorname{Im}(f)$, and $\operatorname{Ker}(\widetilde{f})=\operatorname{Ker}(f)\oplus E''$. Note that $\widetilde{f}$ is not unique. 
+	<li> <em> Gluing.</em> Let $E$ a vector space, and assume $E=E'\oplus E''$ and we are given linear maps $f'\colon E'\to F$ and $f''\colon E''\to F$. Then we can define a linear map $f\colon E\to F$ by $f(e)=f'(e')+f''(e'')$, where $e=e'+e''$ is the decomposition of $e$ according to $E=E'\oplus E''$. The restriction of $f$ to $E'$ (resp. $E''$) coincides with $f'$ (resp. $f''$). The image of $f$ coincides with $\operatorname{Im}(f')+\operatorname{Im}(f'')$, but note there is no reason this should be direct sum. 
+</ul>
+
+</div>
 
 
 </div>
