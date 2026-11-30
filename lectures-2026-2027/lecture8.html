@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow">
+  <title>Linear Algebra — Lecture 8</title>
+
+  <!-- Style global (identique Lecture 1) -->
+<link rel="stylesheet" href="style.css">
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Lecture 8 : linear maps, bases, rank and nullity</h1>
+ <h2> Linear maps and bases </h2>
+  <p>Bases are the building blocks of vector spaces. Linear maps between vector spaces preserve the structural properties of vector spaces. It is thus expected that all the information carried by a linear map is encapsulated in the values it takes on a basis. In the case of finite dimensional vector spaces, this entails that a linear map is determined by a finite amount of data, which can then be recorded in a matrix. This is how matrices will help us studying linear maps.</p> 
+  
+  <div class="box lemma">
+  <p class="title">Proposition (linear map determined by image of basis)</p>
+  <p> Let $E$ and $F$ be vector spaces over $\mathbb{K}$. Fix a basis $\lbrace e_{i}\rbrace_{i\in I}$ of $E$ and an arbitrary family of vectors $\lbrace f_{i}\rbrace_{i\in I}$ in $F$. Then, there exists a unique linear map $f\colon E\to F$ such that $f(e_{i})=f_{i}$.</p>
+  <div class="title"> Proof </div>
+  <p> Let $u\in E$. We express it in terms of the basis:</p>
+     <div class="math">
+     \[
+     		u=\lambda_{1}e_{i_{1}}+\cdots+\lambda_{n}e_{i_{n}}. 
+	\]
+	</div>
+	<p> The only possible ambiguities in this expression are the order, or redundancy, i.e. adding $0$ factors. Define next </p>
+	<div class="math">
+	\[
+		f(u)=\lambda_{1}f_{i_{1}}+\cdots+\lambda_{n}f_{i_{n}}.
+	\]
+	</div>
+	<p> The aforementioned ambiguities do not affect the result, and hence $f(u)$ is well-defined. </p>
+	<p> We need to check that, for every $\alpha,\beta\in\mathbb{K}$ and $u,v\in E$, we have $f(\alpha u+\beta v)=\alpha f(u)+\beta f(v)$. Without loss of generality, we can write $u$ and $v$ in terms of the same basis vectors, as</p> 
+  <div class="math">
+  	\[
+		u=\lambda_{1} e_{i_{1}}+\cdots+\lambda_{n} e_{i_{n}},\quad v=\mu_{1} e_{i_{1}}+\cdots+\mu_{n} e_{i_{n}}.
+	\]
+  </div>
+  <p> Then, we have </p>
+  <div class="math">
+  	\[
+		\alpha u+\beta v=\sum_{j=1}^{n}(\alpha\lambda_{j}+\beta\mu_{j})e_{i_{j}}.
+	\]	
+  </div>
+<p> By definition of $f$, we find</p>
+<div class="math">
+\[
+	f(\alpha u+\beta v)=\sum_{j=1}^{n}(\alpha\lambda_{j}+\beta\mu_{j})f_{i_{j}}=\alpha f(u)+\beta f(v).
+\]
+</div>
+<p> Next we need to show that $f$ is the unique such linear map. Suppose that $g\colon E\to F$ satisfies the same properties. For $u\in E$ expressed in the basis as above, the linearity of $g$, the condition $g(e_{i})=f_{i}$ and the construction of $f$ entail</p>
+<div class="math">
+	\[
+		g(u)=g\left(\sum_{j=1}^{n}\lambda_{j}e_{i_{j}}\right)=\sum_{j=1}^{n}\lambda_{j} g(e_{i_{j}})=\sum_{j=1}^{n}\lambda_{j}f_{i_{j}}=f(u). 
+	\]
+</div>
+</div>
+
+<div class="box illustration">
+  <p class="title">Example</p>
+<ol>
+	<li> Let $A$ be a matrix with $m$ rows and $n$ columns with coefficients in $\mathbb{K}$. That is, $A$ is a table of $m\times n$ scalars written in the following form: </li>
+	<div class="math">
+		\[
+			A=\left(\begin{array}{ccc}
+				a_{11}  &a_{12}  &\cdots  &a_{1n}\\
+				a_{21} &a_{22}  &\cdots  &a_{2n}\\
+				\vdots &\vdots   &\ddots	&\vdots \\
+				a_{m1} &a_{m2} &\cdots &a_{mn}
+			\end{array}\right)
+		\]
+	</div>
+	<p>Denote by $e_{1},\ldots, e_{n}$ the standard basis vectors of $\mathbb{K}^{n}$, written in column form. Then, there exists a unique linear map $f_{A}\colon\mathbb{K}^{n}\to\mathbb{K}^{m}$, which takes $e_{k}$ to the $k$-th column of $A$:</p>
+	<div class="math">
+		\[
+			f_{A}(e_{k})=\left(\begin{array}{c} a_{1k}\\ a_{2k}\\ \vdots \\ a_{mk}\end{array}\right).
+		\]
+	</div>
+	<p>Conversely, every linear map $f\colon\mathbb{K}^{n}\to\mathbb{K}^{m}$ is of this form. Indeed, let $A_{f}$ be the matrix whose $k$-th column is the vector $f(e_{k})\in\mathbb{K}^{m}$:</p>
+	<div class="math">
+		\[
+			A_{f}=\Big(\, f(e_{1})\ \Big|\ f(e_{2})\ \Big|\ \cdots\ \Big|\ f(e_{n})\,\Big).
+		\]
+	</div>
+	<p>Then $f$ and $f_{A_{f}}$ are two linear maps taking the same values on the basis $e_{1},\ldots,e_{n}$, so $f=f_{A_{f}}$ by the uniqueness in the proposition. Hence $A\mapsto f_{A}$ is a bijection between matrices with $m$ rows and $n$ columns and linear maps $\mathbb{K}^{n}\to\mathbb{K}^{m}$, with inverse $f\mapsto A_{f}$.</p>
+	<li> For every integer $k\geq 0$, choose $P_{k}(X)\in\mathbb{K}[X]$. Then, there exists a unique linear map $f\colon\mathbb{K}[X]\to\mathbb{K}[X]$ with $f(X^{k})=P_{k}(X)$. A couple of particular instances are:
+	<ul>
+		<li> If $P_{k}(X)=kX^{k-1}$ (taken to be $0$ if $k=0$, by convention), then $f(P(X))=P'(X)$ is the derivative map. </li>
+		<li> If we fix $Q(X)\in\mathbb{K}[X]$ and we set $P_{k}(X)=Q(X)^{k}$ (take to be $1$ if $k=0$, by convention), then $f(P(X))=P(Q(X))$. </li>
+	</ul>
+	 </li>
+	</ol>
+</div>
+
+<p> We next relate the properties of a linear map of being injective, surjective or bijective, to linear independence, spanning families and bases. We start with a simple observation on the image.</p>
+
+<div class="box remark">
+<div class="title"> Remark </div>
+<p> If $f\colon E\to F$ is a linear map of vector spaces, and $\lbrace u_{i}\rbrace_{i\in I}$ spans $E$ (e.g. a basis), then $\mathrm{Im}(f)$ is spanned by $\lbrace f(u_{i})\rbrace_{i\in I}$. That is, $\mathrm{Im}(f)=\langle \lbrace f(u_{i})\rbrace_{i\in I}\rangle$. Indeed, every $u\in E$ can be written $u=\lambda_{1}u_{i_{1}}+\cdots+\lambda_{n}u_{i_{n}}$, so that $f(u)=\lambda_{1}f(u_{i_{1}})+\cdots+\lambda_{n}f(u_{i_{n}})$.</p>
+</div>
+
+<div class="box lemma">
+  <p class="title">Proposition</p>
+  <p> Let \(f\colon E\to F\) be a linear map of vector spaces, and let \(\{e_i\}_{i\in I}\) be a basis of \(E\). Then: </p>
+  <ol class="alpha-paren">
+    <li> \(f\) is injective \(\iff\) \(\{f(e_i)\}_{i\in I}\) is linearly independent;</li>
+    <li> \(f\) is surjective \(\iff\) \(\{f(e_i)\}_{i\in I}\) spans \(F\);</li>
+    <li> \(f\) is bijective \(\iff\) \(\{f(e_i)\}_{i\in I}\) is a basis of \(F\).</li>
+  </ol>
+  <p> In particular, since the left-hand sides do not depend on the choice of a basis, if one of the conditions on the right holds for one basis of \(E\), then it holds for every basis of \(E\).</p>
+
+  <div class="title"> Proof </div>
+  <p> <em>(b)</em> By the previous remark, \(\mathrm{Im}(f)=\langle \{f(e_i)\}_{i\in I}\rangle\). Hence \(f\) is surjective, i.e. \(\mathrm{Im}(f)=F\), if and only if \(\{f(e_i)\}_{i\in I}\) spans \(F\).</p>
+  <p> <em>(a)</em> Let \(i_1,\ldots,i_n\in I\) be distinct indices, let \(\lambda_1,\ldots,\lambda_n\in\mathbb K\), and set \(u=\lambda_1e_{i_1}+\cdots+\lambda_ne_{i_n}\). By linearity,</p>
+  <div class="math">
+  \[
+  	\lambda_1f(e_{i_1})+\cdots+\lambda_nf(e_{i_n})=f(u),
+  \]
+  </div>
+  <p> and since \(\{e_i\}_{i\in I}\) is a basis, all the \(\lambda_j\) vanish if and only if \(u=0\). Moreover, every \(u\in E\) is of this form. Hence the statement "\(\lambda_1f(e_{i_1})+\cdots+\lambda_nf(e_{i_n})=0\) implies \(\lambda_1=\cdots=\lambda_n=0\)", which is the linear independence of \(\{f(e_i)\}_{i\in I}\), is the same as the statement "\(f(u)=0\) implies \(u=0\)", which means \(\mathrm{Ker}(f)=\{0\}\), i.e. \(f\) is injective.</p>
+  <p> <em>(c)</em> This is the conjunction of (a) and (b).</p>
+</div>
+
+<div class="box remark">
+<div class="title"> Remark (what this means) </div>
+<ul>
+  <li> An injective linear map sends <em>every</em> linearly independent family of \(E\) to a linearly independent family of \(F\): the computation in the proof of (a) works for any linearly independent family in place of \(\{e_i\}_{i\in I}\). In words, an injective linear map preserve linear independence.</li>
+  <li> A surjective linear map sends <em>every</em> spanning family of \(E\) to a spanning family of \(F\): this follows from the first remark, \(\mathrm{Im}(f)=\langle\{f(u_i)\}_{i\in I}\rangle=F\). In words, a surjective linear map reaches everything. Conversely, for surjectivity it is enough to check <em>one</em> spanning family: if \(\{f(u_i)\}_{i\in I}\) spans \(F\) for some spanning family \(\{u_i\}_{i\in I}\) of \(E\), then \(f\) is surjective.</li>
+  <li> For injectivity, on the contrary, checking one arbitrary linearly independent family is <em>not</em> enough. The projection \((x,y)\mapsto(x,0)\) sends the independent family \(\{(1,0)\}\) to an independent family, yet it is not injective: the family \(\{(1,0)\}\) does not see the direction of the kernel \(\langle(0,1)\rangle\). The fact that the family is a <em>basis</em> (in particular, spans \(E\)) is essential.</li>
+</ul>
+<p> In practice, the proposition gives a convenient criterion: to decide whether \(f\) is injective, surjective or bijective, it is enough to compute the image of a single basis.</p>
+</div>
+<!-- 
+<div class="box lemma">
+  <p class="title">Proposition</p>
+  <p> Let $f\colon E\to F$ be a linear map of vector spaces. Then: </p>
+  <ol class="alpha-paren">
+  	<li> $f$ is injective if, and only if, $f$ preserves linear independence (resp. $f$ sends a given basis into a linear independent family).</li> 
+	<li> $f$ is surjective if, and only if, $f$ sends spanning families into spanning families (resp $f$. sends a given basis into a spanning family). </li>
+	<li> $f$ is bijective if, and only if, $f$ sends bases into bases (resp. $f$ sends a given basis into a basis).</li>
+  </ol>
+  
+  <div class="title"> Proof </div>
+  <p>We begin with (a). Assume that $f$ is injective. Let $u_{1},\ldots, u_{n}$ be a linear independent family in $E$. Consider a linear relationship</p>
+  <div class="math">
+  \[
+  	\lambda_{1}f(u_{1})+\cdots+\lambda_{n}f(u_{n})=0.
+  \]
+  </div>
+  <p> By the linearity of $f$, this is equivalent to $f(\lambda_{1}u_{1}+\cdots+\lambda_{n}u_{n})=0$. Since $f$ is injective, its kernel is trivial, and thus we infer $\lambda_{1}u_{1}+\cdots+\lambda_{n}u_{n}=0$. By the linear independence of the family, we conclude that the cofficients $\lambda_{i}$ vanish. Reciprocally, suppose that $f$ preserves linear independence. Let $u\in\mathrm{Ker} f$. If $u\neq 0$, then $u$ is linear independent, and the assumption on $f$ would imply that $f(u)$ is linear independent, hence $f(u)\neq 0$, thus contradicting $u\in\mathrm{Ker} f$. Hence, $\mathrm{Ker} f=\lbrace 0\rbrace$. The variant of the statement in terms of bases is similar.</p>
+  
+  <p>For (b), assume first that $f$ is surjective, and let $\lbrace u_{i}\rbrace_{i\in I}$ be a spanning family of $E$. Let $v\in F$. We can write $v=f(u)$, and we can also write $u=\sum_{j=1}^{n}\lambda_{j}u_{i_{j}}$. By the linearity, we see that $v=f(u)$ is a linear combination of the $\lbrace f(u_{i})\rbrace_{i\in I}$. Hence, the latter is a spanning family. Reciprocally, assume $f$ preserves the spanning condition. Take a spanning family $\lbrace u_{i}\rbrace_{i\in I}$, and take its image $\lbrace f(u_{i})\rbrace_{i\in I}$, which thus spans $F$. Write $v\in F$ as a linear combination of the $f(u_{i})$, which is possible since the latter span $F$. Using the linearity of $f$, this shows that $v$ belongs to the image. The variant of the statement in terms of bases is similar. </p>
+  
+  <p> The last point can be obtained as the conjunction of the previous points and their variants in terms of bases. </p> 
+  
+  </div>
+-->
+
+
+
+<div class="box lemma">
+<div class="title"> Corollary </div>
+<p> Let $E$ and $F$ be finite dimensional vector spaces, and $f\colon E\to F$ a linear map.</p>
+<ol class="alpha-paren">
+	<li>If $f$ is injective, then $\dim E\leq \dim F$.</li>
+	<li> If $f$ is surjective, then $\dim E\geq \dim F$.</li>
+	<li> If $f$ is bijective, then $\dim E=\dim F$.</li> 
+</ol>
+ <div class="title"> Proof</div>
+ <p>For (a), let $e_{1},\ldots, e_{n}$ be a basis of $E$. Then, by the previous proposition, $f(e_{1}),\ldots, f(e_{n})$ are linear independent. Therefore </p>
+<div class="math">
+	\[
+		\dim E=n=\dim\langle f(e_{1}),\ldots,f(e_{n})\rangle\leq\dim F,
+	\]
+</div>
+<p> where we use that an inclusion of finite dimensional spaces implies an inequality (in the same "sense") of dimensions.</p>
+<p> For (b), with the same notation as above and by the previous proposition, we have that $f(e_{1}), \ldots, f(e_{n})$ spans $F$. Since the dimension is the smallest possible cardinality of a spanning family, we thus see that $\dim F\leq n$, and by definition $n=\dim E$. </p>
+<p> The last claim (c) is the conjunction of (a) and (b). </p>
+</div>
+
+<p> We have the following reciprocal to the previous statement. </p>
+<div class="box lemma">
+<div class="title"> Corollary </div>
+<p> Let $E, F$ be finite dimensional vector spaces. </p>
+<ol class="alpha-paren">
+	<li> If $\dim E\leq\dim F$, then there exists an injective linear map $f\colon E\to F$. </li>
+	<li> If $\dim E\geq\dim F$, then there exists a surjective linear map $f\colon E\to F$.</li>
+	<li> If $\dim E=\dim F$, then there exists a bijective linear map $f\colon E\to F$.</li> 
+</ol>
+<div class="title"> Proof </div>
+<p>Fix bases $e_{1},\ldots, e_{n}$ of $E$ and $u_{1},\ldots, u_{m}$ of $F$. In the first case, we have $n\leq m$, and there exists a unique linear map $f$ with $f(e_{i})=u_{i}$ for $i\leq n$. Since it sends a bases into a linear independent family, we conclude that $f$ is injective. In the second case, we have $n\geq m$ and we similarly take for $f$ the linear map with $f(e_{i})=u_{i}$, for $i\leq m$, and $0$ otherwise. Since it sends a basis into a spanning family, this map is surjective. In the last case, we take for $f$ the linear map with $f(e_{i})=u_{i}$ for all $i$. Since it takes a basis into a basis, we conclude that $f$ is bijective. </p>
+</div>
+
+
+<p> In particular, we deduce from the previous corollary that every finite dimensional vector space is comparable to some $\mathbb{K}^{n}$, through a bijective linear map. </p>
+<div class="box lemma">
+<div class="title"> Corollary </div>
+<p> Let $E$ be a finite dimensional vector space, and let $n$ be its dimension. Then there exists a bijective linear map $E\to\mathbb{K}^{n}$. </p>
+</div>
+
+<div class="box lemma">
+<div class="title"> Corollary </div>
+<p>Let $E$ and $F$ be finite dimensional vector spaces, and assume $\dim E=\dim F$. Let $f\colon E\to F$ be a linear map. The following are then equivalent:
+<ol class="alpha-paren">
+	<li> $f$ is bijective.</li>
+	<li> $f$ is injective </li>
+	<li> $f$ is surjective </li>
+</ol>
+ </p> 
+ <div class="title"> Proof </div>
+ <p> If $f$ is bijective, then it is certainly injective. If $f$ is injective, then it sends a basis of $E$ into a linear independent family of $F$, which is a basis since $\dim E=\dim F$. Hence $f$ sends a basis into a basis, and it is bijective. If $f$ is bijective, then $f$ is surjective. Reciprocally, if $f$ is surjective, then $f$ maps a basis family into a spanning family, which is necessarily a basis since $\dim E=\dim F$. Therefore, $f$ is bijective. </p>
+</div>
+
+<div class="box remark">
+<div class="title"> Remark </div>
+The previous statement is typically used for endomorphisms of finite dimensional vector spaces, that is linear maps $f\colon E\to E$, with $E$ finite dimensional. Notice that the result no longer holds in the infinite dimensional setting. Here are some examples:
+<ol>
+	<li>Consider the linear map $\mathbb{K}[X]\to\mathbb{K}[X]$ sending a polynomial $P(X)$ to $XP(X)$. This is injective, but it is not surjective: the constant polynomial $1$ is not in the image.</li>
+	<li>Consider the linear map $\mathbb{K}[X]\to\mathbb{K}[X]$ given by differentiation, i.e. sending $P(X)$ to $P'(X)$. This linear map is surjective, but it is not injective: the constant polynomials are sent to $0$. </li>  
+</ol>
+</div>
+
+<div class="week-end">End of Week 10</div>
+<p class="week-end-note">Next week, we will start with the rank theorem.</p>
+
+<h2> Rank and nullity </h2>
+<div class="box definition">
+  <div class="title">Definition/Notation</div>
+Let $f\colon E\to F$ be a linear map of finite dimensional vector spaces.
+<ul>
+	<li> The <em> rank </em> of $f$ is the dimension of $\mathrm{Im}(f)$, and is denoted by $\mathrm{rk}(f)$. </li> 
+	<li> The <em> nullity </em> of $f$ is the dimension of $\mathrm{Ker}(f)$, and is denoted by $\mathrm{nul}(f)$.</li>
+</ul>
+</div>
+<p> Rank and nullity are not independent quantities. The relationship between both is provided by the following fundamental result.</p>
+<div class="box lemma">
+<div class="title"> Theorem (rank and nullity) </div>
+Let $f\colon E\to F$ be a linear map of vector spaces, with $E$ finite dimensional. Then
+<div class="math">
+\[
+	\dim E=\mathrm{rk}(f)+\mathrm{nul}(f). 
+\]
+</div>
+<div class"=title"> Proof </div>
+<p> In $E$, let $E'$ be a complement of $\mathrm{Ker}(f)$. That is, $E=E'\oplus\mathrm{Ker}(f)$. Then</p>
+<div class="math">
+\[
+	\dim E=\dim E'+\mathrm{nul}(f).
+\]
+</div>
+<p> It is thus enough to show that $\dim E'=\mathrm{rk}(f)$. For this, we will show that $f$ induces a bijective map between $E'$ and $\mathrm{Im}(f)$, since this then ensures they have equal dimension. For this, consider the restriction $f|_{E'}\colon E'\to\mathrm{Im}(f)$. Note that we consider it as landing in $\mathrm{Im}(f)$. This map is injective, since $\mathrm{Ker}(f|_{E'})=\mathrm{Ker}(f)\cap E'$, and the latter is reduced to $\lbrace 0\rbrace$, since $E'$ has been chosen to be a complement of $\mathrm{Ker}(f)$. For the surjectivity, let $v\in \mathrm{Im}(f)$. Then we can write $v=f(u)$, for some $u\in E$. We decompose $u=u_{1}+u_{2}$ according to the direct sum decomposition, with $u_{1}\in E'$ and $u_{2}\in\mathrm{Ker}(f)$. Then, since $f(u_{2})=0$, we find </p>
+<div class="math">
+\[
+	f(u)=f(u_{1})+f(u_{2})=f(u_{1})\in f(E').
+\]
+</div>
+<p> This shows that $f|_{E'}$ is surjective, and concludes the proof. </p>
+</div>
+
+
+
+</div>
+</body>
+</html>
