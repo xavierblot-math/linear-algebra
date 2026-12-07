@@ -120,38 +120,6 @@
 <p> The isomorphism depends on the choice of the bases $\mathcal{B}$ and $\mathcal{C}$ (and of their ordering). How the matrix changes when the bases change is the subject of the last section. </p>
 </div>
 
-<div class="box definition">
-<div class="title"> Definition (product of a matrix and a column vector) </div>
-<p> For $A=(a_{ij})\in M_{mn}(\mathbb{K})$ and $X=\left(\begin{array}{c} x_{1}\\ \vdots\\ x_{n}\end{array}\right)\in\mathbb{K}^{n}$, the product $AX\in\mathbb{K}^{m}$ is defined by</p>
-<div class="math">
-\[
-	AX=\left(\begin{array}{ccc} a_{11} &\cdots &a_{1n}\\ \vdots & &\vdots\\ a_{m1} &\cdots &a_{mn}\end{array}\right)\left(\begin{array}{c} x_{1}\\ \vdots\\ x_{n}\end{array}\right)=\left(\begin{array}{c} a_{11}x_{1}+\cdots+a_{1n}x_{n}\\ \vdots\\ a_{m1}x_{1}+\cdots+a_{mn}x_{n}\end{array}\right),\qquad\text{i.e.}\qquad (AX)_{i}=\sum_{j=1}^{n}a_{ij}x_{j}.
-\]
-</div>
-<p> Notice that, writing $A_{1},\ldots,A_{n}$ for the columns of $A$, we have $AX=x_{1}A_{1}+\cdots+x_{n}A_{n}$. Since $f_{A}$ (the linear map of <b>Lecture 8</b>) is linear and sends the $j$-th standard basis vector $e_{j}$ to $A_{j}$, this means that $AX=f_{A}(X)$. </p>
-</div>
-
-<p> The next statement explains what this identification means concretely: once bases are fixed, applying $f$ to a vector amounts to multiplying its coordinates by the matrix of $f$. </p>
-
-<div class="box lemma">
-<div class="title"> Proposition (linear maps in coordinates) </div>
-<p> With the notation above, for every $u\in E$,</p>
-<div class="math">
-\[
-	\mathrm{Mat}_{\mathcal{C}}\big(f(u)\big)=\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)\,\mathrm{Mat}_{\mathcal{B}}(u).
-\]
-</div>
-<div class="title"> Proof </div>
-<p> Write $u=x_{1}e_{1}+\cdots+x_{n}e_{n}$. By linearity of $f$,</p>
-<div class="math">
-\[
-	f(u)=\sum_{j=1}^{n}x_{j}f(e_{j})=\sum_{j=1}^{n}x_{j}\sum_{i=1}^{m}a_{ij}u_{i}=\sum_{i=1}^{m}\Big(\sum_{j=1}^{n}a_{ij}x_{j}\Big)u_{i}.
-\]
-</div>
-<p> Hence the $i$-th coordinate of $f(u)$ in $\mathcal{C}$ is $\sum_{j}a_{ij}x_{j}$, which is the $i$-th entry of $A\,\mathrm{Mat}_{\mathcal{B}}(u)$. </p>
-</div>
-
-
 <div class="box illustration">
 <p class="title">Example</p>
 <ol>
@@ -194,6 +162,38 @@
 	</li>
 </ol>
 </div>
+
+<div class="box definition">
+<div class="title"> Definition (product of a matrix and a column vector) </div>
+<p> For $A=(a_{ij})\in M_{mn}(\mathbb{K})$ and $X=\left(\begin{array}{c} x_{1}\\ \vdots\\ x_{n}\end{array}\right)\in\mathbb{K}^{n}$, the product $AX\in\mathbb{K}^{m}$ is defined by</p>
+<div class="math">
+\[
+	AX=\left(\begin{array}{ccc} a_{11} &\cdots &a_{1n}\\ \vdots & &\vdots\\ a_{m1} &\cdots &a_{mn}\end{array}\right)\left(\begin{array}{c} x_{1}\\ \vdots\\ x_{n}\end{array}\right)=\left(\begin{array}{c} a_{11}x_{1}+\cdots+a_{1n}x_{n}\\ \vdots\\ a_{m1}x_{1}+\cdots+a_{mn}x_{n}\end{array}\right),\qquad\text{i.e.}\qquad (AX)_{i}=\sum_{j=1}^{n}a_{ij}x_{j}.
+\]
+</div>
+<p> Notice that, writing $A_{1},\ldots,A_{n}$ for the columns of $A$, we have $AX=x_{1}A_{1}+\cdots+x_{n}A_{n}$. Since $f_{A}$ (the linear map of <b>Lecture 8</b>) is linear and sends the $j$-th standard basis vector $e_{j}$ to $A_{j}$, this means that $AX=f_{A}(X)$. </p>
+</div>
+
+<p> The next statement explains what this identification means concretely: once bases are fixed, applying $f$ to a vector amounts to multiplying its coordinates by the matrix of $f$. </p>
+
+<div class="box lemma">
+<div class="title"> Proposition (linear maps in coordinates) </div>
+<p> With the notation above, for every $u\in E$,</p>
+<div class="math">
+\[
+	\mathrm{Mat}_{\mathcal{C}}\big(f(u)\big)=\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)\,\mathrm{Mat}_{\mathcal{B}}(u).
+\]
+</div>
+<div class="title"> Proof </div>
+<p> Write $u=x_{1}e_{1}+\cdots+x_{n}e_{n}$. By linearity of $f$,</p>
+<div class="math">
+\[
+	f(u)=\sum_{j=1}^{n}x_{j}f(e_{j})=\sum_{j=1}^{n}x_{j}\sum_{i=1}^{m}a_{ij}u_{i}=\sum_{i=1}^{m}\Big(\sum_{j=1}^{n}a_{ij}x_{j}\Big)u_{i}.
+\]
+</div>
+<p> Hence the $i$-th coordinate of $f(u)$ in $\mathcal{C}$ is $\sum_{j}a_{ij}x_{j}$, which is the $i$-th entry of $A\,\mathrm{Mat}_{\mathcal{B}}(u)$. </p>
+</div>
+
 
 <div class="box lemma">
 <div class="title"> Corollary </div>
