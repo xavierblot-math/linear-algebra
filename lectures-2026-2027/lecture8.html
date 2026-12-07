@@ -237,7 +237,7 @@ The previous statement is typically used for endomorphisms of finite dimensional
   <div class="title">Definition/Notation</div>
 Let $f\colon E\to F$ be a linear map of finite dimensional vector spaces.
 <ul>
-	<li> The <em> rank </em> of $f$ is the dimension of $\mathrm{Im}(f)$, and is denoted by $\mathrm{rk}(f)$. </li> 
+	<li> The <em> rank </em> of $f$ is the dimension of $\mathrm{Im}(f)$, and is denoted by $\mathrm{rk}(f)$. </li>
 	<li> The <em> nullity </em> of $f$ is the dimension of $\mathrm{Ker}(f)$, and is denoted by $\mathrm{nul}(f)$.</li>
 </ul>
 </div>
@@ -247,10 +247,10 @@ Let $f\colon E\to F$ be a linear map of finite dimensional vector spaces.
 Let $f\colon E\to F$ be a linear map of vector spaces, with $E$ finite dimensional. Then
 <div class="math">
 \[
-	\dim E=\mathrm{rk}(f)+\mathrm{nul}(f). 
+	\dim E=\mathrm{rk}(f)+\mathrm{nul}(f).
 \]
 </div>
-<div class"=title"> Proof </div>
+<div class="title"> Proof </div>
 <p> In $E$, let $E'$ be a complement of $\mathrm{Ker}(f)$. That is, $E=E'\oplus\mathrm{Ker}(f)$. Then</p>
 <div class="math">
 \[
@@ -264,6 +264,279 @@ Let $f\colon E\to F$ be a linear map of vector spaces, with $E$ finite dimension
 \]
 </div>
 <p> This shows that $f|_{E'}$ is surjective, and concludes the proof. </p>
+</div>
+
+<h3> Rank and nullity of a matrix </h3>
+
+<p> Let $A=(a_{ij})$ be a matrix with $m$ rows and $n$ columns. As in the lecture on Gaussian elimination, we denote its rows by $R_{1},\ldots,R_{m}$ and, symmetrically, its columns by $C_{1},\ldots,C_{n}$:</p>
+<div class="math">
+\[
+	A=\left(\begin{array}{ccc}
+		a_{11} & \cdots & a_{1n}\\
+		\vdots & & \vdots\\
+		a_{m1} & \cdots & a_{mn}
+	\end{array}\right)
+	=\Big(\, C_{1}\ \Big|\ C_{2}\ \Big|\ \cdots\ \Big|\ C_{n}\,\Big),
+	\qquad C_{j}=\left(\begin{array}{c} a_{1j}\\ \vdots\\ a_{mj}\end{array}\right)\in\mathbb{K}^{m}.
+\]
+</div>
+<p> Recall that $f_{A}\colon\mathbb{K}^{n}\to\mathbb{K}^{m}$ is the unique linear map sending the $j$-th standard basis vector $e_{j}$ to $C_{j}$. Equivalently,</p>
+<div class="math">
+\[
+	f_{A}\left(\begin{array}{c} x_{1}\\ \vdots\\ x_{n}\end{array}\right)=\left(\begin{array}{c} a_{11}x_{1}+\cdots+a_{1n}x_{n}\\ \vdots\\ a_{m1}x_{1}+\cdots+a_{mn}x_{n}\end{array}\right)=x_{1}C_{1}+\cdots+x_{n}C_{n}.
+\]
+</div>
+
+<div class="box definition">
+  <div class="title">Definition</div>
+  <p> The <em>rank</em> and the <em>nullity</em> of $A$ are those of $f_{A}$:</p>
+  <div class="math">
+  \[
+  	\mathrm{rk}\, A=\mathrm{rk}(f_{A}),\qquad \mathrm{nul}\, A=\mathrm{nul}(f_{A}).
+  \]
+  </div>
+  <p> By the rank and nullity theorem, $\mathrm{rk}\, A+\mathrm{nul}\, A=n$, the number of columns of $A$.</p>
+</div>
+
+<p> The two formulas for $f_{A}$ above give the two subspaces we are interested in:</p>
+<div class="math">
+\[
+	\mathrm{Im}(f_{A})=\langle C_{1},\ldots,C_{n}\rangle,
+	\qquad
+	\mathrm{Ker}(f_{A})=\left\lbrace x\in\mathbb{K}^{n}\ \middle|\
+	\begin{array}{c}
+		a_{11}x_{1}+\cdots+a_{1n}x_{n}=0\\
+		\vdots\\
+		a_{m1}x_{1}+\cdots+a_{mn}x_{n}=0
+	\end{array}\right\rbrace .
+\]
+</div>
+<p> The image is the span of the <em>columns</em> of $A$ (by the first remark of this lecture), and the kernel is the solution set of the homogeneous linear system with coefficient matrix $A$. This suggests the following division of labour:</p>
+<ul>
+	<li> rank of $A$ $\ \leftrightsquigarrow\ $ Gaussian elimination on the <em>columns</em> of $A$;</li>
+	<li> kernel of $A$ $\ \leftrightsquigarrow\ $ Gaussian elimination on the <em>rows</em> of $A$, exactly as in the lecture on Gaussian elimination.</li>
+</ul>
+
+<h3> Computing the rank: Gaussian elimination on columns </h3>
+
+<div class="box definition">
+  <div class="title">Definition (elementary column operations)</div>
+  <p> The <em>elementary column operations</em> on $A$ are the column analogues of the elementary row operations:</p>
+  <ol>
+  	<li> <em>Replacement:</em> $C_{i}:=C_{i}+\lambda C_{j}$, for $j\neq i$ and $\lambda\in\mathbb{K}$.</li>
+  	<li> <em>Interchange:</em> $C_{i}\leftrightarrow C_{j}$.</li>
+  	<li> <em>Scaling:</em> $C_{i}:=\lambda C_{i}$, for $\lambda\in\mathbb{K}$, $\lambda\neq 0$.</li>
+  </ol>
+  <p> We say that $A$ and $B$ are <em>column equivalent</em>, and write $A\sim_{c}B$, if $B$ can be obtained from $A$ by a finite sequence of elementary column operations. As for rows, this is an equivalence relation.</p>
+</div>
+
+<div class="box lemma">
+  <div class="title">Lemma</div>
+  <p> If $A\sim_{c}B$, then the columns of $A$ and the columns of $B$ span the same subspace of $\mathbb{K}^{m}$. In particular $\mathrm{Im}(f_{A})=\mathrm{Im}(f_{B})$ and $\mathrm{rk}\, A=\mathrm{rk}\, B$.</p>
+  <div class="title">Proof</div>
+  <p> It is enough to treat a single elementary operation. Let $C'_{1},\ldots,C'_{n}$ be the columns of $B$. Each $C'_{k}$ is a linear combination of $C_{1},\ldots,C_{n}$, hence $\langle C'_{1},\ldots,C'_{n}\rangle\subset\langle C_{1},\ldots,C_{n}\rangle$. Conversely, every elementary operation can be undone by an elementary operation of the same type ($C_{i}:=C_{i}-\lambda C_{j}$, $C_{i}\leftrightarrow C_{j}$, $C_{i}:=\lambda^{-1}C_{i}$, respectively), so the reverse inclusion holds as well.</p>
+</div>
+
+<div class="box remark">
+  <div class="title">Warning</div>
+  <p> Column operations preserve the image, but in general <em>not</em> the kernel. For instance, with $A=\left(\begin{array}{cc} 1 & 1\end{array}\right)$, the operation $C_{2}:=C_{2}-C_{1}$ gives $B=\left(\begin{array}{cc} 1 & 0\end{array}\right)$, and $\mathrm{Ker}(f_{A})=\left\langle \left(\begin{smallmatrix}1\\-1\end{smallmatrix}\right)\right\rangle\neq\left\langle \left(\begin{smallmatrix}0\\1\end{smallmatrix}\right)\right\rangle=\mathrm{Ker}(f_{B})$.</p>
+  <p> Symmetrically, row operations preserve the kernel (the solution set of the system), but in general <em>not</em> the image: with $A=\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)$, the operation $R_{2}:=R_{2}-R_{1}$ gives $B=\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)$, and the image changes from $\left\langle\left(\begin{smallmatrix}1\\1\end{smallmatrix}\right)\right\rangle$ to $\left\langle\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)\right\rangle$. This is why we use columns for the image and rows for the kernel.</p>
+</div>
+
+<p> The target of the elimination is the column analogue of the echelon form. The <em>leading entry</em> of a non-zero column is its topmost non-zero coefficient.</p>
+
+<div class="box definition">
+  <div class="title">Definition (column echelon form)</div>
+  <p> A matrix is in <em>column echelon form</em> if:</p>
+  <ol>
+  	<li> all zero columns are to the right of all non-zero columns;</li>
+  	<li> the leading entry of each non-zero column lies strictly below the leading entry of the column to its left;</li>
+  	<li> in the row of a leading entry, all entries to its right are zero.</li>
+  </ol>
+  <p> As for rows, the third condition follows from the first two. The leading entries of the non-zero columns are called the <em>pivots</em>. In other words, a column echelon form is an echelon form in which the roles of rows and columns have been exchanged.</p>
+  <p> Schematically, with the (non-zero) pivots in green and $\ast$ denoting arbitrary entries, the matrix is a staircase descending from left to right:</p>
+  <div class="math">
+  \[
+  	A'=\left(\begin{array}{ccccc}
+  		{\color{#007d55}\ast} & 0 & 0 & 0 & 0\\
+  		\ast & {\color{#007d55}\ast} & 0 & 0 & 0\\
+  		\ast & \ast & 0 & 0 & 0\\
+  		\ast & \ast & {\color{#007d55}\ast} & 0 & 0\\
+  		\ast & \ast & \ast & 0 & 0
+  	\end{array}\right).
+  \]
+  </div>
+  <p> Note that the pivots need not lie on the diagonal: here the third pivot is in row $4$.</p>
+</div>
+
+<div class="box lemma">
+  <div class="title">Proposition (Gaussian elimination on columns)</div>
+  <p> Every matrix $A$ is column equivalent to a matrix $A'$ in column echelon form.</p>
+  <div class="title">Proof (algorithm)</div>
+  <p> This is Phase 1 of the Gauss algorithm, with rows and columns exchanged.</p>
+  <ol>
+  	<li> If all columns of $A$ are zero, stop. Otherwise, let $p$ be the index of the first row containing a non-zero entry.</li>
+  	<li> By an interchange $C_{1}\leftrightarrow C_{j}$, bring to the first position a column whose entry in row $p$ is non-zero. This entry $a_{p1}\neq 0$ is the first pivot.</li>
+  	<li> By the replacements $C_{j}:=C_{j}-\dfrac{a_{pj}}{a_{p1}}C_{1}$, for $j=2,\ldots,n$, make all the other entries of row $p$ equal to $0$. At this point, the columns $C_{2},\ldots,C_{n}$ vanish in the rows $1,\ldots,p$.</li>
+  	<li> Leave $C_{1}$ aside and apply the previous steps to the matrix formed by the columns $C_{2},\ldots,C_{n}$. These operations do not change $C_{1}$, and the next pivot lies strictly below row $p$.</li>
+  </ol>
+  <p> Each pass sets aside one column, so the algorithm stops after at most $n$ passes, with a matrix in column echelon form.</p>
+</div>
+
+<div class="box lemma">
+  <div class="title">Proposition (rank = number of pivots)</div>
+  <p> Let $A'$ be a column echelon form of $A$, with $r$ pivots, and let $C'_{1},\ldots,C'_{r}$ be its non-zero columns. Then $C'_{1},\ldots,C'_{r}$ is a basis of $\mathrm{Im}(f_{A})$. In particular,</p>
+  <div class="math">
+  \[
+  	\mathrm{rk}\, A=r=\text{number of pivots of } A'.
+  \]
+  </div>
+  <div class="title">Proof</div>
+  <p> By the lemma, $\mathrm{Im}(f_{A})=\langle C'_{1},\ldots,C'_{n}\rangle=\langle C'_{1},\ldots,C'_{r}\rangle$, since the remaining columns of $A'$ are zero. It remains to show linear independence. Let $p_{1}<p_{2}<\cdots<p_{r}$ be the rows of the pivots, and suppose $\lambda_{1}C'_{1}+\cdots+\lambda_{r}C'_{r}=0$. Look at row $p_{1}$: the columns $C'_{2},\ldots,C'_{r}$ have their leading entry strictly below row $p_{1}$, hence vanish in row $p_{1}$. Therefore $\lambda_{1}$ times the first pivot is $0$, and $\lambda_{1}=0$. Looking next at row $p_{2}$ gives $\lambda_{2}=0$, and so on up to $\lambda_{r}=0$.</p>
+</div>
+
+<div class="box illustration">
+  <p class="title">Example</p>
+  <p> Consider</p>
+  <div class="math">
+  \[
+  	A=\left(\begin{array}{cccc}
+  		1 & 2 & 1 & 0\\
+  		2 & 4 & 0 & 2\\
+  		1 & 2 & 3 & -2
+  	\end{array}\right),
+  	\qquad f_{A}\colon\mathbb{K}^{4}\to\mathbb{K}^{3}.
+  \]
+  </div>
+  <p> We perform Gaussian elimination on the columns:</p>
+  <div class="math">
+  \[
+  	A\ \xrightarrow[\ C_{3}:=C_{3}-C_{1}\ ]{\ C_{2}:=C_{2}-2C_{1}\ }\
+  	\left(\begin{array}{cccc}
+  		1 & 0 & 0 & 0\\
+  		2 & 0 & -2 & 2\\
+  		1 & 0 & 2 & -2
+  	\end{array}\right)
+  	\ \xrightarrow{\ C_{2}\leftrightarrow C_{3}\ }\
+  	\left(\begin{array}{cccc}
+  		1 & 0 & 0 & 0\\
+  		2 & -2 & 0 & 2\\
+  		1 & 2 & 0 & -2
+  	\end{array}\right)
+  	\ \xrightarrow{\ C_{4}:=C_{4}+C_{2}\ }\
+  	\left(\begin{array}{cccc}
+  		{\color{#007d55}\boxed{1}} & 0 & 0 & 0\\
+  		2 & {\color{#007d55}\boxed{-2}} & 0 & 0\\
+  		1 & 2 & 0 & 0
+  	\end{array}\right)=A'.
+  \]
+  </div>
+  <p> The matrix $A'$ is in column echelon form with $2$ pivots. Hence $\mathrm{rk}\, A=2$, and</p>
+  <div class="math">
+  \[
+  	\mathrm{Im}(f_{A})=\left\langle \left(\begin{array}{c} 1\\ 2\\ 1\end{array}\right),\ \left(\begin{array}{c} 0\\ -2\\ 2\end{array}\right)\right\rangle .
+  \]
+  </div>
+  <p> By the rank and nullity theorem, $\mathrm{nul}\, A=4-2=2$. We now compute the kernel itself.</p>
+</div>
+
+<h3> Computing the kernel: Gaussian elimination on rows </h3>
+
+<p> The kernel of $f_{A}$ is the solution set $S_{0}$ of the homogeneous system with coefficient matrix $A$. Its augmented matrix is $\left(A\,|\,0\right)$; the last column remains zero under row operations, so it is never a pivot column (the system is consistent, with the solution $x=0$), and we may simply omit it. We are thus back to the lecture on Gaussian elimination:</p>
+<ol>
+	<li> Apply the Gauss algorithm to the rows of $A$, until a reduced echelon form; let $s$ be its number of pivots.</li>
+	<li> The unknowns corresponding to pivot columns are the basic variables, the $n-s$ remaining ones are the free variables. Express the basic variables in terms of the free variables.</li>
+	<li> For each free variable $x_{k}$, the solution obtained by setting $x_{k}=1$ and the other free variables to $0$ is a vector of $\mathrm{Ker}(f_{A})$. These $n-s$ vectors form a basis of $\mathrm{Ker}(f_{A})$.</li>
+</ol>
+<p> In particular, as stated in the structure proposition of the lecture on Gaussian elimination, $\mathrm{nul}\, A=\dim S_{0}=n-s$.</p>
+
+<div class="box illustration">
+  <p class="title">Example (continued)</p>
+  <p> With the same matrix $A$ as above, we now perform Gaussian elimination on the rows:</p>
+  <div class="math">
+  \[
+  	A\ \xrightarrow[\ R_{3}:=R_{3}-R_{1}\ ]{\ R_{2}:=R_{2}-2R_{1}\ }\
+  	\left(\begin{array}{cccc}
+  		1 & 2 & 1 & 0\\
+  		0 & 0 & -2 & 2\\
+  		0 & 0 & 2 & -2
+  	\end{array}\right)
+  	\ \xrightarrow{\ R_{3}:=R_{3}+R_{2}\ }\
+  	\left(\begin{array}{cccc}
+  		1 & 2 & 1 & 0\\
+  		0 & 0 & -2 & 2\\
+  		0 & 0 & 0 & 0
+  	\end{array}\right)
+  	\ \xrightarrow[\ R_{1}:=R_{1}-R_{2}\ ]{\ R_{2}:=-\frac{1}{2}R_{2}\ }\
+  	\left(\begin{array}{cccc}
+  		{\color{#007d55}\boxed{1}} & 2 & 0 & 1\\
+  		0 & 0 & {\color{#007d55}\boxed{1}} & -1\\
+  		0 & 0 & 0 & 0
+  	\end{array}\right).
+  \]
+  </div>
+  <p> There are $s=2$ pivots, in columns $1$ and $3$: the basic variables are $x_{1},x_{3}$ and the free variables are $x_{2},x_{4}$. The system becomes $x_{1}=-2x_{2}-x_{4}$, $x_{3}=x_{4}$, so that</p>
+  <div class="math">
+  \[
+  	\mathrm{Ker}(f_{A})=\left\lbrace x_{2}\left(\begin{array}{c} -2\\ 1\\ 0\\ 0\end{array}\right)+x_{4}\left(\begin{array}{c} -1\\ 0\\ 1\\ 1\end{array}\right)\ \middle|\ x_{2},x_{4}\in\mathbb{K}\right\rbrace
+  	=\left\langle \left(\begin{array}{c} -2\\ 1\\ 0\\ 0\end{array}\right),\ \left(\begin{array}{c} -1\\ 0\\ 1\\ 1\end{array}\right)\right\rangle .
+  \]
+  </div>
+  <p> We recover $\mathrm{nul}\, A=2$, in agreement with $\mathrm{rk}\, A+\mathrm{nul}\, A=2+2=4$.</p>
+</div>
+
+<div class="box keyq">
+<div class="title"> Rank and nullity of a matrix: summary </div>
+<ul>
+	<li> <em>Rank of $A$</em> $\leftrightsquigarrow$ Gaussian elimination on the columns of $A$: if a column echelon form has $r$ pivots, then $\mathrm{rk}\, A=r$, and its non-zero columns form a basis of $\mathrm{Im}(f_{A})$.</li>
+	<li> <em>Kernel of $A$</em> $\leftrightsquigarrow$ Gaussian elimination on the rows of $A$: if an echelon form has $s$ pivots, then $\mathrm{nul}\, A=n-s$, and the free variables give a basis of $\mathrm{Ker}(f_{A})$.</li>
+</ul>
+</div>
+
+<!-- ====== Going further (optional) ====== -->
+<div class="box further">
+<div class="title">Computing the rank with rows</div>
+<p> Combining the two methods with the rank and nullity theorem, we get</p>
+<div class="math">
+\[
+	\mathrm{rk}\, A=n-\mathrm{nul}\, A=n-(n-s)=s.
+\]
+</div>
+<p> So the number of pivots is the same whether we eliminate on the rows or on the columns, and a single Gaussian elimination on the rows gives both the rank and the kernel. In the example above, $r=s=2$.</p>
+<p> Beware however that row operations change the image: the columns of the echelon form obtained by row operations do <em>not</em> span $\mathrm{Im}(f_{A})$ in general. In the example, they all have last coordinate $0$, while $\left(\begin{smallmatrix}1\\2\\1\end{smallmatrix}\right)\in\mathrm{Im}(f_{A})$. What remains true is the following.</p>
+
+<div class="box lemma">
+  <div class="title">Proposition (pivot columns of $A$)</div>
+  <p> Let $U$ be the row reduced echelon form of $A$, with $s$ pivots, located in the columns $j_{1} < j_{2} < \cdots < j_{s}$. Then the corresponding columns $C_{j_{1}},\ldots,C_{j_{s}}$ of the <em>original</em> matrix $A$ form a basis of $\mathrm{Im}(f_{A})$. In particular $\mathrm{rk}\, A=s$.</p>
+
+  <div class="title">Proof</div>
+  <p> Denote by $U_{1},\ldots,U_{n}$ the columns of $U$, and by $e_{1},\ldots,e_{m}$ the standard basis of $\mathbb{K}^{m}$. Since $A\sim U$, the homogeneous systems with coefficient matrices $A$ and $U$ have the same solution set (lemma of the lecture on Gaussian elimination), i.e. $\mathrm{Ker}(f_{A})=\mathrm{Ker}(f_{U})$. Writing $f_{A}(x)=x_{1}C_{1}+\cdots+x_{n}C_{n}$ and $f_{U}(x)=x_{1}U_{1}+\cdots+x_{n}U_{n}$, this means that for every $x\in\mathbb{K}^{n}$,</p>
+  <div class="math">
+  \[
+  	x_{1}C_{1}+\cdots+x_{n}C_{n}=0\iff x_{1}U_{1}+\cdots+x_{n}U_{n}=0.
+  	\tag{$\star$}
+  \]
+  </div>
+  <p> In words: <em>the columns of $A$ and the columns of $U$ satisfy exactly the same linear relations.</em> We now read off the linear relations among the columns of $U$, which is easy since $U$ is in reduced echelon form:</p>
+  <ul>
+  	<li> the $k$-th pivot equals $1$ and is the only non-zero entry of its column, so $U_{j_{k}}=e_{k}$ for $k=1,\ldots,s$;</li>
+  	<li> the rows $s+1,\ldots,m$ of $U$ are zero, so every column of $U$ lies in $\langle e_{1},\ldots,e_{s}\rangle$: writing $u_{kj}$ for the entries of $U$, we have $U_{j}=\sum_{k=1}^{s}u_{kj}\,e_{k}=\sum_{k=1}^{s}u_{kj}\,U_{j_{k}}$.</li>
+  </ul>
+  <p> <em>Linear independence.</em> Suppose $\lambda_{1}C_{j_{1}}+\cdots+\lambda_{s}C_{j_{s}}=0$. This is a relation of the form $x_{1}C_{1}+\cdots+x_{n}C_{n}=0$, with $x_{j_{k}}=\lambda_{k}$ and $x_{j}=0$ for $j$ not a pivot column. By $(\star)$, we get $\lambda_{1}U_{j_{1}}+\cdots+\lambda_{s}U_{j_{s}}=\lambda_{1}e_{1}+\cdots+\lambda_{s}e_{s}=0$, hence $\lambda_{1}=\cdots=\lambda_{s}=0$.</p>
+  <p> <em>Spanning.</em> Let $j$ be any index. The relation $U_{j}-\sum_{k=1}^{s}u_{kj}\,U_{j_{k}}=0$ transfers by $(\star)$ to the columns of $A$:</p>
+  <div class="math">
+  \[
+  	C_{j}=\sum_{k=1}^{s}u_{kj}\,C_{j_{k}}.
+  \]
+  </div>
+  <p> (If $j=j_{k}$ is itself a pivot column, this relation is trivial; it also holds in that case, since $x$ is then the zero vector.) Hence every column of $A$ lies in $\langle C_{j_{1}},\ldots,C_{j_{s}}\rangle$, and therefore $\mathrm{Im}(f_{A})=\langle C_{1},\ldots,C_{n}\rangle=\langle C_{j_{1}},\ldots,C_{j_{s}}\rangle$.</p>
+  <p> So $C_{j_{1}},\ldots,C_{j_{s}}$ is a basis of $\mathrm{Im}(f_{A})$, and $\mathrm{rk}\, A=s$.</p>
+</div>
+
+<div class="box illustration">
+  <p class="title">Example (continued)</p>
+  <p> In the example, the pivots of the reduced echelon form $U$ are in columns $1$ and $3$, so $C_{1}=\left(\begin{smallmatrix}1\\2\\1\end{smallmatrix}\right)$ and $C_{3}=\left(\begin{smallmatrix}1\\0\\3\end{smallmatrix}\right)$ form a basis of $\mathrm{Im}(f_{A})$. The non-pivot columns of $U$ are $U_{2}=2e_{1}=2U_{1}$ and $U_{4}=e_{1}-e_{2}=U_{1}-U_{3}$. By the proof, the same relations hold in $A$: indeed $C_{2}=2C_{1}$ and $C_{4}=C_{1}-C_{3}$.</p>
+</div>
 </div>
 
 
