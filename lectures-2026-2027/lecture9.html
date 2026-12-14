@@ -397,6 +397,283 @@
 
 <div class="week-end">End of Week 11</div>
 
+<p> Once the relationship between composition of linear maps and matrix multiplication is clear, we can discuss invertibility of matrices.</p>
+<div class="box definition">
+<div class="title"> Definition (invertibility for matrices)</div>
+<p> Let $A\in M_{n}(\mathbb{K})$. We say that $A$ is <em>invertible</em> if the associated linear map $f_{A}\colon\mathbb{K}^{n}\to\mathbb{K}^{n}$ given by $X \rightarrow AX$ is bijective. In this case, the inverse map $(f_{A})^{-1}$ is again linear (<b>Lecture 7</b>), and we define the <em>inverse</em> of $A$ as its matrix in the standard basis:</p>
+<div class="math">
+\[
+	A^{-1}=\mathrm{Mat}_{\mathrm{std}}\big((f_{A})^{-1}\big)\in M_{n}(\mathbb{K}).
+\]
+</div>
+<p> Equivalently, since $\mathrm{Mat}_{\mathrm{std}}(f_{B})=B$ for every $B$, $A^{-1}$ is the unique matrix such that $f_{A^{-1}}=(f_{A})^{-1}$. </p>
+</div>
+
+<div class="box remark">
+<div class="title"> Remark </div>
+<p> Since $f_{A}\circ f_{A^{-1}}=f_{A^{-1}}\circ f_{A}=\mathrm{id}=f_{I_{n}}$, we have $A\cdot A^{-1}=A^{-1}\cdot A=I_{n}$ for an invertible matrix $A$. </p>
+<p> More generally, let $f\colon E\to F$ be linear with $\dim E=\dim F=n$, and let $\mathcal{B}$, $\mathcal{C}$ be bases of $E$, $F$. Then $f$ is bijective if and only if $\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)$ is invertible, and in this case</p>
+<div class="math">
+\[
+	\mathrm{Mat}_{\mathcal{C},\mathcal{B}}(f^{-1})=\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)^{-1}.
+\]
+</div>
+<p> Indeed, by the previous lemma, $\mathrm{Mat}_{\mathcal{C},\mathcal{B}}(f^{-1})\,\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)=\mathrm{Mat}_{\mathcal{B}}(\mathrm{id}_{E})=I_{n}$; conversely, if $\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)$ has an inverse $B$, the linear map $g\colon F\to E$ with $\mathrm{Mat}_{\mathcal{C},\mathcal{B}}(g)=B$ satisfies $g\circ f=\mathrm{id}_{E}$ and $f\circ g=\mathrm{id}_{F}$, by the lemma and the theorem. </p>
+</div>
+
+<div class="box lemma">
+<div class="title"> Lemma (left and right inverses of maps) </div>
+<p> Let $X$, $Y$ be sets, and let $f\colon X\to Y$ and $g\colon Y\to X$ be maps (not necessarily linear) such that $f\circ g=\mathrm{id}_{Y}$, i.e. $f(g(y))=y$ for every $y\in Y$. Then $f$ is surjective and $g$ is injective.</p>
+<div class="title"> Proof </div>
+<p> <em>$f$ is surjective:</em> every $y\in Y$ is of the form $y=f(x)$, with $x=g(y)$. <em>$g$ is injective:</em> if $g(y)=g(y')$, then applying $f$ gives $y=f(g(y))=f(g(y'))=y'$. </p>
+</div>
+
+<div class="box lemma">
+<div class="title"> Lemma </div>
+<p> Let $A\in M_{n}(\mathbb{K})$. The following are equivalent:</p>
+<ol class="alpha-paren">
+<li> $A$ is invertible. </li>
+<li> $\mathrm{rk} A=n$. </li>
+<li> $\mathrm{nul} A=0$. </li>
+<li> There exists $B\in M_{n}(\mathbb{K})$ such that $A\cdot B=I_{n}$.</li>
+<li> There exists $B\in M_{n}(\mathbb{K})$ such that $B\cdot A=I_{n}$.</li>
+<li> For every $Y\in\mathbb{K}^{n}$, the equation $A X=Y$ has a unique solution $X\in\mathbb{K}^{n}$.  </li>
+<li> $A$ is row equivalent to $I_{n}$. </li>
+</ol>
+<p> Moreover, if these conditions are satisfied, then the matrix $B$ in (d) or (e) is necessarily $A^{-1}$. </p>
+
+<div class="title"> Proof </div>
+<p> The equivalence of (a), (b), (c) follows from the corresponding property for the endomorphism $f_{A}$ of $\mathbb{K}^{n}$: bijectivity, surjectivity and injectivity are equivalent. If we have (d), then $f_{A}\circ f_{B}=\mathrm{id}$, which entails that $f_{A}$ is surjective by the previous lemma, hence $\mathrm{rk} A=n$. If we have (e), then $f_{B}\circ f_{A}=\mathrm{id}$, which entails that $f_{A}$ is injective by the previous lemma (applied with $f=f_{B}$ and $g=f_{A}$), hence $\mathrm{nul} A=0$. Conversely, (a) implies (d) and (e) with $B=A^{-1}$. Property (f) amounts to saying that $f_{A}$ is bijective. For (g), recall that row operations preserve the solution set of the homogeneous system (<b>lecture on Gaussian elimination</b>), i.e. if $A\sim R$ then $\mathrm{Ker}(f_{A})=\mathrm{Ker}(f_{R})$. If $A\sim I_{n}$, then $\mathrm{Ker}(f_{A})=\mathrm{Ker}(f_{I_{n}})=\{0\}$, hence (c). Conversely, assume (c), and let $R$ be a reduced echelon form of $A$, given by the Gauss algorithm. Then $\mathrm{Ker}(f_{R})=\{0\}$, so the system $RX=0$ has no free variable: each of the $n$ columns of $R$ contains a pivot. A square matrix in reduced echelon form with $n$ pivots is $I_{n}$ (the $k$-th pivot is at position $(k,k)$, equal to $1$, and alone in its column), so $A\sim I_{n}$. Finally, if $A$ is invertible and $A\cdot B=I_{n}$, then multiplying this equality on the left by $A^{-1}$ and using associativity, we get $B=A^{-1}$. The case $B\cdot A=I_{n}$ is similar, multiplying on the right. </p>
+</div>
+
+<div class="box keyq">
+<div class="title"> Gaussian algorithm for the computation of the inverse </div>
+<p> In practice, to find the inverse of a matrix $A\in M_{n}(\mathbb{K})$, we consider the equation $A\cdot B=I_{n}$, which needs to be solved for $B$. Write $B=(B_{1}\ \cdots\ B_{n})$, where the columns $B_{i}$ are unknown vectors in $\mathbb{K}^{n}$. Then</p>
+<div class="math">
+\[
+	A\cdot B=(A B_{1}\ \cdots\ A B_{n}),
+\]
+</div>
+<p>so that $A\cdot B=I_{n}$ amounts to solving $n$ systems of equations:</p>
+<div class="math">
+\begin{equation*}
+	\begin{split}
+		A B_{1} &=\left( \begin{array}{c} 1\\ 0\\ \vdots\\ 0\end{array}\right),\quad\ldots,\quad A B_{n}=\left( \begin{array}{c} 0\\ \vdots\\ 0\\ 1\end{array}\right).
+	\end{split}
+\end{equation*}
+</div>
+<p> To solve these $n$ systems simultaneously, one forms the augmented matrix
+\[
+	(A\mid I_{n})=\left(\begin{array}{ccc|ccc} a_{11} &\cdots &a_{1n} &1 & &0\\ \vdots & &\vdots & &\ddots & \\ a_{n1} &\cdots &a_{nn} &0 & &1\end{array}\right),
+\]
+and runs the Gauss algorithm on its rows, performing each operation on both sides. By the previous lemma, $A\sim I_{n}$ if and only if $A$ is invertible. So:</p>
+<ul>
+	<li> if $A$ is invertible, then $(A\mid I_{n})\sim(I_{n}\mid B)$ for some $B\in M_{n}(\mathbb{K})$, and $B=A^{-1}$;</li>
+	<li> if $A$ is not invertible, a row of zeros appears on the left hand side, and we can stop.</li>
+</ul>
+<p> <em>Why $B=A^{-1}$.</em> Denote by $B_{i}$ the $i$-th column of $B$ and by $e_{i}$ the $i$-th column of $I_{n}$. Since row operations act on each column separately, $(A\mid e_{i})\sim(I_{n}\mid B_{i})$. By the lemma on row equivalent systems (<b>lecture on Gaussian elimination</b>),
+\[
+	AX=e_{i}\iff X=B_{i}.
+\]
+Hence $AB=(AB_{1}\ \cdots\ AB_{n})=(e_{1}\ \cdots\ e_{n})=I_{n}$, and $B=A^{-1}$ by the previous lemma. </p>
+</div>
+
+<div class="box illustration">
+<div class="title"> Example </div>
+<p>Let us work out an example of the Gauss algorithm to determine the inverse of a matrix. Define</p>
+<div class="math">
+\[
+	A=\left(\begin{array}{ccc} 1 &2 &1\\ 2 &5 &3\\ 1 &3 &3\end{array}\right).
+\]
+</div>
+<p> We form the augmented matrix, and denote by $R_{1}$, $R_{2}$, $R_{3}$ its rows:</p>
+<div class="math">
+\[
+	(A\mid I_{3})=\left(\begin{array}{ccc|ccc} 1 &2 &1 &1 &0 &0\\ 2 &5 &3 &0 &1 &0\\ 1 &3 &3 &0 &0 &1\end{array}\right).
+\]
+</div>
+<p> We run the Gauss algorithm on the left hand side, performing every operation on the whole rows.</p>
+<p> <em>Phase 1: echelon form.</em></p>
+<ul>
+	<li> The first column is non-zero, and its top entry $1$ is non-zero: it is the first pivot, and no interchange is needed. We clear the entries below it with $R_{2}:=R_{2}-2R_{1}$ and $R_{3}:=R_{3}-R_{1}$:
+	<div class="math">
+	\[
+		\left(\begin{array}{ccc|ccc} \boxed{1} &2 &1 &1 &0 &0\\ 0 &1 &1 &-2 &1 &0\\ 0 &1 &2 &-1 &0 &1\end{array}\right).
+	\]
+	</div>
+	</li>
+	<li> We cover the first row and repeat. The second pivot is the entry $1$ in position $(2,2)$. We clear the entry below it with $R_{3}:=R_{3}-R_{2}$:
+	<div class="math">
+	\[
+		\left(\begin{array}{ccc|ccc} \boxed{1} &2 &1 &1 &0 &0\\ 0 &\boxed{1} &1 &-2 &1 &0\\ 0 &0 &\boxed{1} &1 &-1 &1\end{array}\right).
+	\]
+	</div>
+	</li>
+</ul>
+<p> The left hand side is in echelon form with $3$ pivots, so $A$ is invertible, and we know in advance that the algorithm will end with $I_{3}$ on the left.</p>
+<p> <em>Phase 2: reduced echelon form.</em> All the pivots are already equal to $1$, so no scaling is needed. Starting from the rightmost pivot, we clear the entries above each pivot.</p>
+<ul>
+	<li> Third pivot: $R_{1}:=R_{1}-R_{3}$ and $R_{2}:=R_{2}-R_{3}$:
+	<div class="math">
+	\[
+		\left(\begin{array}{ccc|ccc} 1 &2 &0 &0 &1 &-1\\ 0 &1 &0 &-3 &2 &-1\\ 0 &0 &1 &1 &-1 &1\end{array}\right).
+	\]
+	</div>
+	</li>
+	<li> Second pivot: $R_{1}:=R_{1}-2R_{2}$:
+	<div class="math">
+	\[
+		\left(\begin{array}{ccc|ccc} 1 &0 &0 &6 &-3 &1\\ 0 &1 &0 &-3 &2 &-1\\ 0 &0 &1 &1 &-1 &1\end{array}\right).
+	\]
+	</div>
+	</li>
+</ul>
+<p> The left hand side is now $I_{3}$, so the right hand side is the inverse of $A$:</p>
+<div class="math">
+\[
+	A^{-1}=\left(\begin{array}{ccc} 6 &-3 &1\\ -3 &2 &-1\\ 1 &-1 &1\end{array}\right).
+\]
+</div>
+<p> After such a computation, it is wise to check the result. For instance, the first row of $A$ against the three columns of $A^{-1}$ gives $6-6+1=1$, $-3+4-1=0$ and $1-2+1=0$; the other rows are similar, and indeed $A\cdot A^{-1}=I_{3}$. </p>
+</div>
+
+<!-- ====== Going further (optional) ====== -->
+<div class="box further">
+<div class="title">Elementary matrices</div>
+<p> There is a second explanation of the algorithm, in which row operations themselves become matrices.</p>
+<p> An elementary row operation on matrices with $m$ rows acts on each column by the same rule $\varphi\colon\mathbb{K}^{m}\to\mathbb{K}^{m}$, and $\varphi$ is linear. Let $E=\mathrm{Mat}_{\mathrm{std}}(\varphi)$, whose $k$-th column is $\varphi(e_{k})$: in other words, $E$ is <em>the matrix obtained by performing the operation on $I_{m}$</em>. Since the $k$-th column of $EM$ is $E M_{k}=\varphi(M_{k})$, we get:</p>
+<div class="math">
+\[
+	\text{performing the row operation on } M \quad=\quad \text{multiplying } M \text{ on the left by } E.
+\]
+</div>
+<p> Such a matrix $E$ is called an <em>elementary matrix</em>. With the elementary matrices $E_{ij}$ of the first section and $i\neq j$, they are:</p>
+<ul>
+	<li> <em>Replacement</em> $R_{i}:=R_{i}+\lambda R_{j}$: $\ E=I_{m}+\lambda E_{ij}$. </li>
+	<li> <em>Interchange</em> $R_{i}\leftrightarrow R_{j}$: $\ E=I_{m}-E_{ii}-E_{jj}+E_{ij}+E_{ji}$ (the identity with rows $i$ and $j$ exchanged). </li>
+	<li> <em>Scaling</em> $R_{i}:=\lambda R_{i}$, $\lambda\neq 0$: $\ E=I_{m}+(\lambda-1)E_{ii}$ (the identity with $\lambda$ at position $(i,i)$). </li>
+</ul>
+<p> Each elementary matrix is invertible, and its inverse is the elementary matrix of the inverse operation. For instance, for $m=2$,</p>
+<div class="math">
+\[
+	\left(\begin{array}{cc} 1 & \lambda\\ 0 & 1\end{array}\right)\left(\begin{array}{cc} 1 & -\lambda\\ 0 & 1\end{array}\right)=I_{2}.
+\]
+</div>
+<p> Now suppose that the row operations used by the algorithm have elementary matrices $E_{1},\ldots,E_{r}$, in this order, and set $M=E_{r}\cdots E_{1}$. Since the product is computed column by column, $M\,(A\mid I_{n})=(MA\mid M)$. If the algorithm ends with $(I_{n}\mid B)$, then</p>
+<div class="math">
+\[
+	(I_{n}\mid B)=(MA\mid M),\qquad\text{so}\qquad B=M\quad\text{and}\quad BA=I_{n}.
+\]
+</div>
+<p> By the lemma on invertible matrices, $A$ is invertible and $B=A^{-1}$. In words: <em>the right hand side records the product of all the row operations performed, and this product is $A^{-1}$.</em></p>
+<p> As a by-product, $A=(E_{r}\cdots E_{1})^{-1}=E_{1}^{-1}\cdots E_{r}^{-1}$: <em>every invertible matrix is a product of elementary matrices.</em></p>
+</div>
+
+<h2>Linear maps, matrices and change of bases </h2>
+<p>We have seen that, <i>upon choosing bases</i>, linear maps between finite dimensional vector spaces correspond bijectively and linearly to matrices. We next study how the matrix depends on the choice of bases.</p>
+
+<div class="box definition">
+<div class="title"> Definition (change of basis matrix) </div>
+<p> Let $\mathcal{B}=(e_{1},\ldots,e_{n})$ and $\mathcal{B}'=(e_{1}',\ldots,e_{n}')$ be two bases of $E$. The <em>change of basis matrix</em> from $\mathcal{B}$ to $\mathcal{B}'$ is</p>
+<div class="math">
+\[
+	P=\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_{E}).
+\]
+</div>
+<p> Concretely, its $j$-th column contains the coordinates of the <em>new</em> basis vector $e_{j}'$ in the <em>old</em> basis $\mathcal{B}$:</p>
+<div class="math">
+\[
+	e_{j}'=p_{1j}e_{1}+p_{2j}e_{2}+\cdots+p_{nj}e_{n}.
+\]
+</div>
+</div>
+
+<div class="box lemma">
+<div class="title"> Proposition </div>
+<p> With the notation above:</p>
+<ol class="alpha-paren">
+	<li> For every $u\in E$, $\mathrm{Mat}_{\mathcal{B}}(u)=P\,\mathrm{Mat}_{\mathcal{B}'}(u)$. In words: $P$ converts new coordinates into old coordinates. </li>
+	<li> $P$ is invertible, and $P^{-1}=\mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(\mathrm{id}_{E})$. </li>
+</ol>
+<div class="title"> Proof </div>
+<p> (a) is the proposition "linear maps in coordinates" applied to $f=\mathrm{id}_{E}$, with the basis $\mathcal{B}'$ at the source and $\mathcal{B}$ at the target. For (b), by the composition lemma,</p>
+<div class="math">
+\[
+	\mathrm{Mat}_{\mathcal{B},\mathcal{B}'}(\mathrm{id}_{E})\cdot\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_{E})=\mathrm{Mat}_{\mathcal{B}'}(\mathrm{id}_{E}\circ\mathrm{id}_{E})=I_{n},
+\]
+</div>
+<p> and we conclude by the lemma on invertible matrices. </p>
+</div>
+
+<div class="box remark">
+<div class="title"> Remark (why "from $\mathcal{B}$ to $\mathcal{B}'$") </div>
+<p> Computing the product of the row $(e_{1},\ldots,e_{n})$ by $P$ as for matrices, we have</p>
+<div class="math">
+\[
+	(e_{1}',\ldots,e_{n}')=(e_{1},\ldots,e_{n})\,P.
+\]
+</div>
+<p> Indeed, the $j$-th entry of $(e_{1},\ldots,e_{n})\,P$ is $e_{1}p_{1j}+e_{2}p_{2j}+\cdots+e_{n}p_{nj}$, which is $e_{j}'$ by definition of $P$. In words: $P$ sends the old basis to the new one, which explains the name.</p>
+<p> Beware of the directions: $P$ goes from the old basis to the new one, but by (a) of the proposition it goes from the new coordinates to the old ones. Coordinates go the other way because the vector $u$ itself does not move. For instance, if $E$ is a line and $e_{1}'=2e_{1}$, then $P=(2)$: the basis vector is multiplied by $2$, so the coordinates are divided by $2$. </p>
+</div>
+
+<div class="box lemma">
+<div class="title"> Theorem (change of bases formula) </div>
+<p> Let $f\colon E\to F$ be a linear map. Let $\mathcal{B}$, $\mathcal{B}'$ be bases of $E$ and $\mathcal{C}$, $\mathcal{C}'$ be bases of $F$. Set $P=\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_{E})$ and $Q=\mathrm{Mat}_{\mathcal{C}',\mathcal{C}}(\mathrm{id}_{F})$. Then</p>
+<div class="math">
+\[
+	\mathrm{Mat}_{\mathcal{B}',\mathcal{C}'}(f)=\mathrm{Mat}_{\mathcal{C},\mathcal{C}'}(\mathrm{id}_{F})\cdot\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)\cdot\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_{E})=Q^{-1}\,\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)\,P.
+\]
+</div>
+<p> In a diagram, where each arrow is labelled by its matrix in the indicated bases:</p>
+<div class="math">
+\[
+	\begin{array}{ccc}
+		(E,\mathcal{B}') & \xrightarrow{\ \ \mathrm{Mat}_{\mathcal{B}',\mathcal{C}'}(f)\ \ } & (F,\mathcal{C}')\\
+		{\scriptstyle \mathrm{id}_{E}}\ \big\downarrow\ {\scriptstyle P} & & {\scriptstyle Q^{-1}}\ \big\uparrow\ {\scriptstyle \mathrm{id}_{F}}\\
+		(E,\mathcal{B}) & \xrightarrow{\ \ \mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)\ \ } & (F,\mathcal{C})
+	\end{array}
+\]
+</div>
+<p> In particular, if $f\colon E\to E$ is an endomorphism and $\mathcal{B}$, $\mathcal{B}'$ are two bases of $E$, with $P=\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_{E})$, then</p>
+<div class="math">
+\[
+	\mathrm{Mat}_{\mathcal{B}'}(f)=P^{-1}\,\mathrm{Mat}_{\mathcal{B}}(f)\,P.
+\]
+</div>
+<div class="title"> Proof </div>
+<p> Apply the composition lemma to the tautological factorization $f=\mathrm{id}_{F}\circ f\circ\mathrm{id}_{E}$, read as $(E,\mathcal{B}')\to(E,\mathcal{B})\to(F,\mathcal{C})\to(F,\mathcal{C}')$, and use $\mathrm{Mat}_{\mathcal{C},\mathcal{C}'}(\mathrm{id}_{F})=Q^{-1}$ from the previous proposition. The endomorphism case is $F=E$, $\mathcal{C}=\mathcal{B}$, $\mathcal{C}'=\mathcal{B}'$, so that $Q=P$. </p>
+</div>
+
+<div class="box remark">
+<div class="title"> Remark </div>
+<p> The formula is easy to reconstruct: in $\mathrm{Mat}_{\mathcal{C},\mathcal{C}'}(\mathrm{id}_{F})\cdot\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(f)\cdot\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_{E})$, reading from right to left, each basis appearing as a target is the source of the next factor, exactly as for a composition of maps. </p>
+</div>
+
+<div class="box illustration">
+<div class="title"> Example </div>
+<p> Let us check the formula on the evaluation map $\mathrm{ev}_{a}\colon\mathbb{K}[X]_{\leq d}\to\mathbb{K}$ of the first section, with $\mathcal{B}=(1,X,\ldots,X^{d})$, $\mathcal{B}'=\big(1,(X-a),\ldots,(X-a)^{d}\big)$ and $\mathcal{C}=\mathcal{C}'=(1)$, so that $Q=(1)$. The $k$-th column of $P=\mathrm{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id})$ (indexing from $k=0$) holds the coefficients of $(X-a)^{k}=\sum_{i=0}^{k}\binom{k}{i}(-a)^{k-i}X^{i}$. Thus $P$ is the $(d+1)\times(d+1)$ upper triangular matrix:</p>
+<div class="math">
+\[
+	P=\left(\begin{array}{cccccc}
+		1 & -a & a^{2} & -a^{3} & \cdots & (-a)^{d}\\
+		0 & 1 & -2a & 3a^{2} & \cdots & d\,(-a)^{d-1}\\
+		0 & 0 & 1 & -3a & \cdots & \binom{d}{2}(-a)^{d-2}\\
+		0 & 0 & 0 & 1 & \cdots & \binom{d}{3}(-a)^{d-3}\\
+		\vdots & \vdots & \vdots & & \ddots & \vdots\\
+		0 & 0 & 0 & 0 & \cdots & 1
+	\end{array}\right).
+\]
+</div>
+<p> Hence the $k$-th entry of $(1\ \ a\ \ \cdots\ \ a^{d})\,P$ is</p>
+<div class="math">
+\[
+	\sum_{i=0}^{k}\binom{k}{i}(-a)^{k-i}a^{i}=(a-a)^{k},
+\]
+</div>
+<p> which is $1$ for $k=0$ and $0$ otherwise. We recover $$\mathrm{Mat}_{\mathcal{B}',\mathcal{C}}(\mathrm{ev}_{a})=(1\ \ a\ \ \cdots\ \ a^{d})\,P = (1\ \ 0\ \ \cdots\ \ 0).$$ </p>
+</div>
+
 </div>
 </body>
 </html>
